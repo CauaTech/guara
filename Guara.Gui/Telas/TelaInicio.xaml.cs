@@ -31,15 +31,15 @@ public partial class TelaInicio : UserControl, IAtualizavel
         {
             txtStatus.Text = "A base de ameaças está vazia";
             txtStatusDetalhe.Text = "Importe uma lista na aba \"Base de ameaças\" para eu começar a proteger.";
-            aroStatus.BorderBrush = (Brush)FindResource("CorAviso");
-            aroStatus.Background = Brushes.Transparent;
+            anelStatus.Stroke = (Brush)FindResource("GradienteAnelAtencao");
+            glowStatus.Color = (Color)FindResource("GuaraDestaqueEscuro");
         }
         else
         {
             txtStatus.Text = "Seu PC está protegido";
             txtStatusDetalhe.Text = $"Conheço {Servico.Base.Total:N0} ameaças e estou de olho.";
-            aroStatus.BorderBrush = (Brush)FindResource("CorSeguro");
-            aroStatus.Background = (Brush)FindResource("CorAcentoEscuro");
+            anelStatus.Stroke = (Brush)FindResource("GradienteAnelSeguro");
+            glowStatus.Color = (Color)FindResource("GuaraSeguroEscuro");
         }
     }
 

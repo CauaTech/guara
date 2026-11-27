@@ -1,60 +1,80 @@
 ﻿<UserControl x:Class="Guara.Gui.Telas.TelaInicio"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StackPanel>
-        <TextBlock Text="Início" Style="{StaticResource TextoTitulo}"/>
-        <TextBlock Text="Visão geral da proteção desta máquina" Style="{StaticResource TextoFraco}" Margin="0,4,0,20"/>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
-        <!-- Cartão de status -->
-        <Border Style="{StaticResource Card}">
-            <StackPanel Orientation="Horizontal">
-                <Border x:Name="aroStatus" Width="84" Height="84" CornerRadius="42"
-                        Background="{StaticResource CorAcentoEscuro}"
-                        BorderBrush="{StaticResource CorAcento}" BorderThickness="2">
-                    <Image Source="/Recursos/guara-simbolo-256.png" Width="52" Height="52"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           RenderOptions.BitmapScalingMode="HighQuality"/>
-                </Border>
-                <StackPanel VerticalAlignment="Center" Margin="22,0,0,0">
-                    <TextBlock x:Name="txtStatus" Text="Pronto para proteger" FontSize="19" FontWeight="SemiBold"
-                               Foreground="{StaticResource CorTexto}"/>
-                    <TextBlock x:Name="txtStatusDetalhe" Text="" Style="{StaticResource TextoFraco}" Margin="0,5,0,0"/>
-                </StackPanel>
+        <!-- ===== Herói central ===== -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <Grid Width="190" Height="190" HorizontalAlignment="Center">
+                <!-- Anel com brilho pulsante -->
+                <Ellipse x:Name="anelStatus" StrokeThickness="7"
+                         Stroke="{StaticResource GradienteAnelAtencao}">
+                    <Ellipse.Effect>
+                        <DropShadowEffect x:Name="glowStatus" Color="#E87B3F" BlurRadius="55"
+                                          ShadowDepth="0" Opacity="0.45"/>
+                    </Ellipse.Effect>
+                    <Ellipse.Triggers>
+                        <EventTrigger RoutedEvent="Ellipse.Loaded">
+                            <BeginStoryboard>
+                                <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                    <DoubleAnimation Storyboard.TargetProperty="Effect.Opacity"
+                                                     From="0.22" To="0.65" Duration="0:0:1.8"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Ellipse.Triggers>
+                </Ellipse>
+                <!-- Disco interno -->
+                <Ellipse Margin="14" Fill="{StaticResource CorCard}"/>
+                <Image Source="/Recursos/guara-simbolo-256.png" Width="86" Height="86"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Grid>
+
+            <TextBlock x:Name="txtStatus" Text="Seu PC está protegido"
+                       Style="{StaticResource TextoTitulo}" FontSize="21"
+                       HorizontalAlignment="Center" Margin="0,28,0,0"/>
+            <TextBlock x:Name="txtStatusDetalhe" Text=""
+                       Style="{StaticResource TextoFraco}" FontSize="13"
+                       HorizontalAlignment="Center" Margin="0,8,0,0"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,26,0,0">
+                <Button Content="Verificação rápida" Style="{StaticResource BotaoPrimario}"
+                        FontSize="14" Click="EscanearDownloads_Click"/>
+                <Button Content="Verificar outra pasta…" Style="{StaticResource BotaoFantasma}"
+                        Margin="12,0,0,0" VerticalAlignment="Center" Click="EscolherPasta_Click"/>
             </StackPanel>
-        </Border>
+        </StackPanel>
 
-        <!-- Cartões de números -->
-        <UniformGrid Columns="3" Margin="0,16,0,0">
-            <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+        <!-- ===== Cartões de números ===== -->
+        <UniformGrid Grid.Row="1" Columns="3" Margin="0,10,0,0">
+            <Border Style="{StaticResource Card}" Margin="0,0,8,0" Padding="18,16">
                 <StackPanel>
                     <TextBlock Text="Ameaças conhecidas" Style="{StaticResource TextoFraco}"/>
-                    <TextBlock x:Name="numAssinaturas" Text="0" Style="{StaticResource TextoNumeroGrande}" Margin="0,6,0,0"/>
+                    <TextBlock x:Name="numAssinaturas" Text="0" Style="{StaticResource TextoNumeroGrande}"
+                               FontSize="24" Margin="0,6,0,0"/>
                 </StackPanel>
             </Border>
-            <Border Style="{StaticResource Card}" Margin="8,0,8,0">
+            <Border Style="{StaticResource Card}" Margin="8,0,8,0" Padding="18,16">
                 <StackPanel>
                     <TextBlock Text="Arquivos na toca" Style="{StaticResource TextoFraco}"/>
-                    <TextBlock x:Name="numQuarentena" Text="0" Style="{StaticResource TextoNumeroGrande}" Margin="0,6,0,0"/>
+                    <TextBlock x:Name="numQuarentena" Text="0" Style="{StaticResource TextoNumeroGrande}"
+                               FontSize="24" Margin="0,6,0,0"/>
                 </StackPanel>
             </Border>
-            <Border Style="{StaticResource Card}" Margin="8,0,0,0">
+            <Border Style="{StaticResource Card}" Margin="8,0,0,0" Padding="18,16">
                 <StackPanel>
                     <TextBlock Text="Última verificação" Style="{StaticResource TextoFraco}"/>
-                    <TextBlock x:Name="txtUltimoScan" Text="nunca" FontSize="16" FontWeight="SemiBold"
-                               Foreground="{StaticResource CorTexto}" Margin="0,10,0,0"/>
+                    <TextBlock x:Name="txtUltimoScan" Text="nunca" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource CorTexto}" Margin="0,9,0,0"/>
                     <TextBlock x:Name="txtUltimoScanDetalhe" Text="" Style="{StaticResource TextoFraco}" Margin="0,3,0,0"/>
                 </StackPanel>
             </Border>
         </UniformGrid>
-
-        <!-- Ações rápidas -->
-        <TextBlock Text="Ações rápidas" FontSize="15" FontWeight="SemiBold"
-                   Foreground="{StaticResource CorTexto}" Margin="0,22,0,10"/>
-        <StackPanel Orientation="Horizontal">
-            <Button Content="Verificação rápida (Downloads)" Style="{StaticResource BotaoPrimario}"
-                    Click="EscanearDownloads_Click"/>
-            <Button Content="Verificar outra pasta…" Style="{StaticResource BotaoFantasma}"
-                    Margin="10,0,0,0" Click="EscolherPasta_Click"/>
-        </StackPanel>
-    </StackPanel>
+    </Grid>
 </UserControl>

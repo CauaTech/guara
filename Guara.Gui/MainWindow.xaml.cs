@@ -42,4 +42,11 @@ public partial class MainWindow : Window
         menuScan.IsChecked = true;
         _telaScan.PrepararScan(caminho, iniciar);
     }
+
+    private void Minimizar_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void Maximizar_Click(object sender, RoutedEventArgs e) =>
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    private void Fechar_Click(object sender, RoutedEventArgs e) => Close();
 }

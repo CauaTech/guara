@@ -30,6 +30,35 @@
             <FontFamily x:Key="FonteTexto">pack://application:,,,/Recursos/Fontes/#Instrument Sans</FontFamily>
             <FontFamily x:Key="FonteDados">pack://application:,,,/Recursos/Fontes/#JetBrains Mono</FontFamily>
 
+            <!-- ===== Gradientes ===== -->
+            <LinearGradientBrush x:Key="GradienteFundo" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#121317" Offset="0"/>
+                <GradientStop Color="#17141B" Offset="0.6"/>
+                <GradientStop Color="#1C1518" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GradienteSidebar" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#16181F" Offset="0"/>
+                <GradientStop Color="#131118" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GradienteAcento" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#E87B3F" Offset="0"/>
+                <GradientStop Color="#D2652D" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GradienteAnelSeguro" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#4CC283" Offset="0"/>
+                <GradientStop Color="#2E8F5C" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GradienteAnelAtencao" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#E87B3F" Offset="0"/>
+                <GradientStop Color="#C2541F" Offset="1"/>
+            </LinearGradientBrush>
+
+            <!-- ===== Ícones vetoriais (traço, 24x24) ===== -->
+            <Geometry x:Key="IconeCasa">M3.5,11 L12,3.5 L20.5,11 M5.5,9.5 V20 H10 V14.5 H14 V20 H18.5 V9.5</Geometry>
+            <Geometry x:Key="IconeLupa">M15.6,10.3 A5.3,5.3 0 1 1 5,10.3 A5.3,5.3 0 1 1 15.6,10.3 M14.2,14.2 L20,20</Geometry>
+            <Geometry x:Key="IconeEscudo">M12,3 L19.5,5.8 V11 C19.5,16 16.4,19.6 12,21 C7.6,19.6 4.5,16 4.5,11 V5.8 Z</Geometry>
+            <Geometry x:Key="IconeBase">M5,6.2 C5,4.6 19,4.6 19,6.2 V17.8 C19,19.4 5,19.4 5,17.8 Z M5,6.2 C5,7.8 19,7.8 19,6.2 M5,12 C5,13.6 19,13.6 19,12</Geometry>
+
             <!-- ===== Tipografia ===== -->
             <Style x:Key="TextoTitulo" TargetType="TextBlock">
                 <Setter Property="FontFamily" Value="{StaticResource FonteTitulo}"/>
@@ -96,8 +125,58 @@
                 </Setter>
             </Style>
             <Style x:Key="BotaoPrimario" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
-                <Setter Property="Background" Value="{StaticResource CorAcento}"/>
+                <Setter Property="Background" Value="{StaticResource GradienteAcento}"/>
                 <Setter Property="Foreground" Value="{StaticResource CorTextoSobreAcento}"/>
+                <Setter Property="Padding" Value="22,12"/>
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="#D2652D" BlurRadius="24" ShadowDepth="0" Opacity="0.35"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Botões da barra de título (janela sem borda) -->
+            <Style x:Key="BotaoJanela" TargetType="Button">
+                <Setter Property="Width" Value="44"/>
+                <Setter Property="Height" Value="36"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTextoFraco}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="fundo" Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="fundo" Property="Background" Value="#22242B"/>
+                                    <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="BotaoJanelaFechar" TargetType="Button" BasedOn="{StaticResource BotaoJanela}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="fundo" Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="fundo" Property="Background" Value="{StaticResource CorPerigo}"/>
+                                    <Setter Property="Foreground" Value="#1B1A1E"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
             </Style>
             <Style x:Key="BotaoPerigo" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
                 <Setter Property="Background" Value="{StaticResource CorPerigo}"/>
