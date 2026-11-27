@@ -1,10 +1,10 @@
-using System.IO;
+﻿using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace Sentinela.Gui.Telas;
+namespace Guara.Gui.Telas;
 
 public partial class TelaInicio : UserControl, IAtualizavel
 {

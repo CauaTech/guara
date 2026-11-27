@@ -1,6 +1,6 @@
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 
-namespace Sentinela.Core;
+namespace Guara.Core;
 
 /// <summary>Hashes de um arquivo, calculados em uma única leitura do disco.</summary>
 public sealed record ResultadoHash(string Md5, string Sha1, string Sha256);

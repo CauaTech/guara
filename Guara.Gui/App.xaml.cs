@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace Sentinela.Gui;
+namespace Guara.Gui;
 
 public partial class App : Application
 {

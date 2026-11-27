@@ -1,8 +1,8 @@
-﻿using Sentinela.Core;
+﻿using Guara.Core;
 
 var pastaBase = Path.Combine(
     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-    "Sentinela", "Base");
+    "Guará", "Base");
 Directory.CreateDirectory(pastaBase);
 
 return args switch
@@ -23,7 +23,7 @@ int ComandoScan(string caminho, string[] opcoesExtras)
     if (baseAssinaturas.Total == 0)
     {
         Aviso("A base de assinaturas está vazia. Importe uma lista de hashes antes:");
-        Console.WriteLine("  sentinela db add <arquivo-de-hashes.txt>");
+        Console.WriteLine("  guara db add <arquivo-de-hashes.txt>");
         return 2;
     }
 
@@ -120,7 +120,7 @@ int ComandoDbInfo()
     var baseAssinaturas = CarregarBase();
     Console.WriteLine($"Pasta da base: {pastaBase}");
     var arquivos = Directory.GetFiles(pastaBase, "*.txt");
-    if (arquivos.Length == 0) { Console.WriteLine("(vazia — use 'sentinela db add <arquivo>')"); return 0; }
+    if (arquivos.Length == 0) { Console.WriteLine("(vazia — use 'guara db add <arquivo>')"); return 0; }
     foreach (var f in arquivos)
         Console.WriteLine($"  - {Path.GetFileName(f)} ({new FileInfo(f).Length / 1024.0:N0} KB)");
     Console.WriteLine($"Total em memória: {baseAssinaturas.Total:N0} assinaturas " +
@@ -176,20 +176,20 @@ BaseDeAssinaturas CarregarBase()
 int Ajuda()
 {
     Console.WriteLine("""
-        Sentinela — antivírus open source por assinaturas
+        Guará — antivírus open source por assinaturas
 
         Uso:
-          sentinela scan <caminho> [--quarentena] [--limite-mb N]
+          guara scan <caminho> [--quarentena] [--limite-mb N]
               Escaneia um arquivo ou pasta (recursivo).
               --quarentena   neutraliza automaticamente o que for detectado
               --limite-mb N  pula arquivos maiores que N MB (padrão 512; 0 = sem limite)
 
-          sentinela db add <arquivo>    importa uma lista de hashes de malware
-          sentinela db info             mostra o estado da base de assinaturas
+          guara db add <arquivo>    importa uma lista de hashes de malware
+          guara db info             mostra o estado da base de assinaturas
 
-          sentinela quarentena listar
-          sentinela quarentena restaurar <id> [novo-destino]
-          sentinela quarentena excluir <id>
+          guara quarentena listar
+          guara quarentena restaurar <id> [novo-destino]
+          guara quarentena excluir <id>
 
         Códigos de saída: 0 = limpo, 1 = ameaças encontradas, 2 = erro de uso.
         """);

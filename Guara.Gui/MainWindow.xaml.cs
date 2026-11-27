@@ -1,8 +1,8 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using Sentinela.Gui.Telas;
+using Guara.Gui.Telas;
 
-namespace Sentinela.Gui;
+namespace Guara.Gui;
 
 /// <summary>Toda tela que precisa se atualizar ao ser exibida implementa isto.</summary>
 public interface IAtualizavel { void Atualizar(); }

@@ -1,11 +1,11 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
-using Sentinela.Core;
+using Guara.Core;
 
-namespace Sentinela.Gui.Telas;
+namespace Guara.Gui.Telas;
 
 public partial class TelaBase : UserControl, IAtualizavel
 {
@@ -42,7 +42,7 @@ public partial class TelaBase : UserControl, IAtualizavel
         try { validas = teste.CarregarArquivo(dialogo.FileName); }
         catch (Exception ex)
         {
-            MessageBox.Show($"Não consegui ler o arquivo: {ex.Message}", "Sentinela",
+            MessageBox.Show($"Não consegui ler o arquivo: {ex.Message}", "Guará",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
@@ -51,7 +51,7 @@ public partial class TelaBase : UserControl, IAtualizavel
             MessageBox.Show("Nenhum hash válido encontrado nesse arquivo.\n\n" +
                 "Formato esperado: um hash por linha (MD5, SHA-1 ou SHA-256), " +
                 "opcionalmente seguido de vírgula e o nome da ameaça.",
-                "Sentinela", MessageBoxButton.OK, MessageBoxImage.Warning);
+                "Guará", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -62,7 +62,7 @@ public partial class TelaBase : UserControl, IAtualizavel
         Servico.RecarregarBase();
         Atualizar();
 
-        MessageBox.Show($"{validas:N0} assinaturas importadas com sucesso!", "Sentinela",
+        MessageBox.Show($"{validas:N0} assinaturas importadas com sucesso!", "Guará",
             MessageBoxButton.OK, MessageBoxImage.Information);
     }
 

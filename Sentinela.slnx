@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="Sentinela.Cli/Sentinela.Cli.csproj" />
-  <Project Path="Sentinela.Core/Sentinela.Core.csproj" />
-  <Project Path="Sentinela.Gui/Sentinela.Gui.csproj" />
-</Solution>

@@ -1,8 +1,8 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using Sentinela.Core;
+using Guara.Core;
 
-namespace Sentinela.Gui.Telas;
+namespace Guara.Gui.Telas;
 
 public partial class TelaQuarentena : UserControl, IAtualizavel
 {
@@ -18,7 +18,7 @@ public partial class TelaQuarentena : UserControl, IAtualizavel
     private ItemQuarentena? Selecionado()
     {
         if (lista.SelectedItem is ItemQuarentena item) return item;
-        MessageBox.Show("Selecione um item da lista primeiro.", "Sentinela",
+        MessageBox.Show("Selecione um item da lista primeiro.", "Guará",
             MessageBoxButton.OK, MessageBoxImage.Information);
         return null;
     }
@@ -30,18 +30,18 @@ public partial class TelaQuarentena : UserControl, IAtualizavel
         var confirma = MessageBox.Show(
             $"Esse arquivo foi detectado como:\n\n  {item.NomeAmeaca}\n\n" +
             "Restaure apenas se tiver certeza de que é um falso positivo.\n\nRestaurar mesmo assim?",
-            "Sentinela — atenção", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            "Guará — atenção", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (confirma != MessageBoxResult.Yes) return;
 
         try
         {
             var destino = Servico.Quarentena.Restaurar(item.Id);
-            MessageBox.Show($"Restaurado para:\n{destino}", "Sentinela",
+            MessageBox.Show($"Restaurado para:\n{destino}", "Guará",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Sentinela", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ex.Message, "Guará", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         Atualizar();
     }
@@ -52,13 +52,13 @@ public partial class TelaQuarentena : UserControl, IAtualizavel
 
         var confirma = MessageBox.Show(
             "Excluir definitivamente? Essa ação não pode ser desfeita.",
-            "Sentinela", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            "Guará", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (confirma != MessageBoxResult.Yes) return;
 
         try { Servico.Quarentena.Excluir(item.Id); }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Sentinela", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ex.Message, "Guará", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         Atualizar();
     }

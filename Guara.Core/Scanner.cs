@@ -1,6 +1,6 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
-namespace Sentinela.Core;
+namespace Guara.Core;
 
 /// <summary>Um arquivo detectado como ameaça durante o scan.</summary>
 public sealed record Deteccao(string Caminho, ResultadoHash Hashes, Assinatura Assinatura);

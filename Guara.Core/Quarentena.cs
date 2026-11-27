@@ -1,6 +1,6 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 
-namespace Sentinela.Core;
+namespace Guara.Core;
 
 /// <summary>Registro de um arquivo em quarentena (gravado como .json ao lado do .quar).</summary>
 public sealed record ItemQuarentena(
@@ -23,7 +23,7 @@ public sealed class Quarentena
 
     public static readonly string PastaPadrao = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "Sentinela", "Quarentena");
+        "Guará", "Quarentena");
 
     private readonly string _pasta;
 

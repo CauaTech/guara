@@ -1,4 +1,4 @@
-<UserControl x:Class="Sentinela.Gui.Telas.TelaInicio"
+﻿<UserControl x:Class="Guara.Gui.Telas.TelaInicio"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>

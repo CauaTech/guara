@@ -1,4 +1,4 @@
-namespace Sentinela.Core;
+﻿namespace Guara.Core;
 
 /// <summary>Resultado de uma consulta à base: qual algoritmo bateu e o nome da ameaça, se conhecido.</summary>
 public sealed record Assinatura(string Algoritmo, string Hash, string NomeAmeaca);

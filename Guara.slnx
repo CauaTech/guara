@@ -1,0 +1,5 @@
+﻿<Solution>
+  <Project Path="Guara.Cli/Guara.Cli.csproj" />
+  <Project Path="Guara.Core/Guara.Core.csproj" />
+  <Project Path="Guara.Gui/Guara.Gui.csproj" />
+</Solution>

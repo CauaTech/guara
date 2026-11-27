@@ -1,8 +1,8 @@
-using System.IO;
+﻿using System.IO;
 using System.Text.Json;
-using Sentinela.Core;
+using Guara.Core;
 
-namespace Sentinela.Gui;
+namespace Guara.Gui;
 
 /// <summary>Estado persistido entre execuções (último scan etc.).</summary>
 public sealed class EstadoApp
@@ -19,7 +19,7 @@ public sealed class EstadoApp
 public static class Servico
 {
     public static readonly string PastaDados = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Sentinela");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Guará");
 
     public static readonly string PastaBase = Path.Combine(PastaDados, "Base");
 

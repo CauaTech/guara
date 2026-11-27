@@ -1,11 +1,11 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
-using Sentinela.Core;
+using Guara.Core;
 
-namespace Sentinela.Gui.Telas;
+namespace Guara.Gui.Telas;
 
 public partial class TelaScan : UserControl, IAtualizavel
 {
@@ -43,14 +43,14 @@ public partial class TelaScan : UserControl, IAtualizavel
         var caminho = txtCaminho.Text.Trim();
         if (!File.Exists(caminho) && !Directory.Exists(caminho))
         {
-            MessageBox.Show("Caminho não encontrado. Confira e tente de novo.", "Sentinela",
+            MessageBox.Show("Caminho não encontrado. Confira e tente de novo.", "Guará",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         if (Servico.Base.Total == 0)
         {
             MessageBox.Show("A base de assinaturas está vazia. Importe uma lista de hashes na aba \"Base de hashes\".",
-                "Sentinela", MessageBoxButton.OK, MessageBoxImage.Warning);
+                "Guará", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -84,7 +84,7 @@ public partial class TelaScan : UserControl, IAtualizavel
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Erro durante o scan: {ex.Message}", "Sentinela",
+            MessageBox.Show($"Erro durante o scan: {ex.Message}", "Guará",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
@@ -126,7 +126,7 @@ public partial class TelaScan : UserControl, IAtualizavel
 
         var mensagem = $"{ok} arquivo(s) neutralizado(s) e movido(s) para a quarentena.";
         if (falhas.Count > 0) mensagem += "\n\nFalhas:\n" + string.Join("\n", falhas);
-        MessageBox.Show(mensagem, "Sentinela", MessageBoxButton.OK,
+        MessageBox.Show(mensagem, "Guará", MessageBoxButton.OK,
             falhas.Count > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information);
 
         if (_deteccoes.Count == 0)

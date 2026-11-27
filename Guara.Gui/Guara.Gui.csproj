@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\Sentinela.Core\Sentinela.Core.csproj" />
+    <ProjectReference Include="..\Guara.Core\Guara.Core.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
