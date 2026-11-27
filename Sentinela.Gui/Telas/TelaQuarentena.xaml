@@ -1,0 +1,48 @@
+<UserControl x:Class="Sentinela.Gui.Telas.TelaQuarentena"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Quarentena" Style="{StaticResource TextoTitulo}"/>
+            <TextBlock Text="Arquivos neutralizados — não podem ser executados enquanto estiverem aqui"
+                       Style="{StaticResource TextoFraco}" Margin="0,4,0,18"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="16">
+            <Grid>
+                <ListBox x:Name="lista" Style="{StaticResource Lista}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding NomeAmeaca}" Foreground="{StaticResource CorPerigo}"
+                                               FontWeight="SemiBold" FontSize="12.5"/>
+                                    <TextBlock Text="{Binding DataQuarentena, StringFormat='dd/MM/yyyy HH:mm'}"
+                                               Style="{StaticResource TextoFraco}" FontSize="11" Margin="10,1,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding CaminhoOriginal}" Foreground="{StaticResource CorTexto}"
+                                           FontSize="12" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="txtVazio" Text="Quarentena vazia — nenhum arquivo retido. 🎉"
+                           Style="{StaticResource TextoFraco}" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="↩  Restaurar selecionado" Style="{StaticResource BotaoFantasma}"
+                    Click="Restaurar_Click"/>
+            <Button Content="🗑  Excluir definitivamente" Style="{StaticResource BotaoPerigo}"
+                    Margin="10,0,0,0" Click="Excluir_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

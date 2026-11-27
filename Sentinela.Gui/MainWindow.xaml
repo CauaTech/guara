@@ -1,0 +1,48 @@
+﻿<Window x:Class="Sentinela.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sentinela" Height="680" Width="1060" MinHeight="560" MinWidth="880"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource CorFundo}"
+        FontFamily="Segoe UI">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Sidebar ===== -->
+        <Border Grid.Column="0" Background="{StaticResource CorSidebar}"
+                BorderBrush="{StaticResource CorBorda}" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <!-- Logo -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="22,24,0,26">
+                    <TextBlock Text="🛡️" FontSize="22" VerticalAlignment="Center"/>
+                    <TextBlock Text="SENTINELA" FontSize="17" FontWeight="Bold" Margin="10,0,0,0"
+                               VerticalAlignment="Center" Foreground="{StaticResource CorTexto}"/>
+                </StackPanel>
+
+                <!-- Rodapé -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="22,0,22,18">
+                    <TextBlock Text="v0.1 — open source" Style="{StaticResource TextoFraco}"/>
+                    <TextBlock Text="Licença MIT" Style="{StaticResource TextoFraco}"/>
+                </StackPanel>
+
+                <!-- Menu -->
+                <StackPanel>
+                    <RadioButton x:Name="menuInicio" Style="{StaticResource ItemMenu}" Content="🏠  Início"
+                                 GroupName="menu" IsChecked="True" Checked="Menu_Checked"/>
+                    <RadioButton x:Name="menuScan" Style="{StaticResource ItemMenu}" Content="🔍  Escanear"
+                                 GroupName="menu" Checked="Menu_Checked"/>
+                    <RadioButton x:Name="menuQuarentena" Style="{StaticResource ItemMenu}" Content="📦  Quarentena"
+                                 GroupName="menu" Checked="Menu_Checked"/>
+                    <RadioButton x:Name="menuBase" Style="{StaticResource ItemMenu}" Content="🗃️  Base de hashes"
+                                 GroupName="menu" Checked="Menu_Checked"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Conteúdo ===== -->
+        <ContentControl x:Name="conteudo" Grid.Column="1" Margin="28,24,28,24"/>
+    </Grid>
+</Window>

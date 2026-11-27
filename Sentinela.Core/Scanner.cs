@@ -12,6 +12,7 @@ public sealed class RelatorioScan
     public long BytesEscaneados { get; internal set; }
     public int ArquivosIgnorados { get; internal set; }
     public int Erros { get; internal set; }
+    public bool Cancelado { get; internal set; }
     public TimeSpan Duracao { get; internal set; }
     public List<Deteccao> Deteccoes { get; } = [];
 }
@@ -26,6 +27,9 @@ public sealed class OpcoesScan
 
     /// <summary>Chamado imediatamente quando uma ameaça é encontrada.</summary>
     public Action<Deteccao>? AoDetectar { get; init; }
+
+    /// <summary>Permite cancelar a varredura no meio (usado pela interface gráfica).</summary>
+    public CancellationToken Cancelamento { get; init; }
 }
 
 /// <summary>
@@ -53,6 +57,7 @@ public sealed class Scanner(BaseDeAssinaturas baseDeAssinaturas)
 
             while (pilha.Count > 0)
             {
+                if (opcoes.Cancelamento.IsCancellationRequested) { relatorio.Cancelado = true; break; }
                 var pasta = pilha.Pop();
                 try
                 {
@@ -64,7 +69,10 @@ public sealed class Scanner(BaseDeAssinaturas baseDeAssinaturas)
                         pilha.Push(sub);
                     }
                     foreach (var arquivo in pasta.EnumerateFiles())
+                    {
+                        if (opcoes.Cancelamento.IsCancellationRequested) { relatorio.Cancelado = true; break; }
                         EscanearArquivo(arquivo, relatorio, opcoes);
+                    }
                 }
                 catch (UnauthorizedAccessException) { relatorio.Erros++; }
                 catch (IOException) { relatorio.Erros++; }
