@@ -10,14 +10,14 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0">
-            <TextBlock Text="Base de hashes" Style="{StaticResource TextoTitulo}"/>
-            <TextBlock Text="Listas de assinaturas de malware usadas na detecção"
+            <TextBlock Text="Base de ameaças" Style="{StaticResource TextoTitulo}"/>
+            <TextBlock Text="As listas de hashes que eu uso para reconhecer ameaças"
                        Style="{StaticResource TextoFraco}" Margin="0,4,0,18"/>
         </StackPanel>
 
         <Border Grid.Row="1" Style="{StaticResource Card}">
             <StackPanel>
-                <TextBlock x:Name="txtResumo" Text="0 assinaturas carregadas"
+                <TextBlock x:Name="txtResumo" Text="0 ameaças conhecidas"
                            FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource CorTexto}"/>
                 <TextBlock x:Name="txtDetalhe" Text="" Style="{StaticResource TextoFraco}" Margin="0,5,0,0"/>
                 <TextBlock Style="{StaticResource TextoFraco}" Margin="0,12,0,0" TextWrapping="Wrap"
@@ -40,14 +40,14 @@
                 </ListBox>
                 <TextBlock x:Name="txtVazio" Style="{StaticResource TextoFraco}" HorizontalAlignment="Center"
                            VerticalAlignment="Center" Visibility="Collapsed" TextAlignment="Center"
-                           Text="Nenhuma lista importada ainda.&#10;Importe o arquivo de hashes que você recebeu para ativar a detecção."/>
+                           Text="Nenhuma lista importada ainda.&#10;Importe o arquivo de hashes que você recebeu para eu começar a proteger."/>
             </Grid>
         </Border>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button Content="📂  Abrir pasta da base" Style="{StaticResource BotaoFantasma}"
+            <Button Content="Abrir pasta da base" Style="{StaticResource BotaoFantasma}"
                     Click="AbrirPasta_Click"/>
-            <Button Content="⬇  Importar lista de hashes…" Style="{StaticResource BotaoPrimario}"
+            <Button Content="Importar lista de ameaças…" Style="{StaticResource BotaoPrimario}"
                     Margin="10,0,0,0" Click="Importar_Click"/>
         </StackPanel>
     </Grid>

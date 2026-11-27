@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.IO;
+using System.Windows;
 using System.Windows.Controls;
 using Guara.Core;
 
@@ -27,16 +28,19 @@ public partial class TelaQuarentena : UserControl, IAtualizavel
     {
         if (Selecionado() is not ItemQuarentena item) return;
 
+        var nomeArquivo = Path.GetFileName(item.CaminhoOriginal);
+        var pastaOriginal = Path.GetDirectoryName(item.CaminhoOriginal);
         var confirma = MessageBox.Show(
-            $"Esse arquivo foi detectado como:\n\n  {item.NomeAmeaca}\n\n" +
-            "Restaure apenas se tiver certeza de que é um falso positivo.\n\nRestaurar mesmo assim?",
-            "Guará — atenção", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            $"Restaurar {nomeArquivo}?\n\n" +
+            $"Ele volta para {pastaOriginal} e poderá rodar de novo. " +
+            "Só restaure se você tem certeza de que o arquivo é seguro.",
+            "Guará", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (confirma != MessageBoxResult.Yes) return;
 
         try
         {
             var destino = Servico.Quarentena.Restaurar(item.Id);
-            MessageBox.Show($"Restaurado para:\n{destino}", "Guará",
+            MessageBox.Show($"Pronto, restaurei o arquivo para:\n{destino}", "Guará",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
@@ -51,7 +55,7 @@ public partial class TelaQuarentena : UserControl, IAtualizavel
         if (Selecionado() is not ItemQuarentena item) return;
 
         var confirma = MessageBox.Show(
-            "Excluir definitivamente? Essa ação não pode ser desfeita.",
+            $"Apagar {Path.GetFileName(item.CaminhoOriginal)} de vez?\n\nNão dá para desfazer.",
             "Guará", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (confirma != MessageBoxResult.Yes) return;
 

@@ -1,0 +1,35 @@
+{
+  "marca": "Guará Antivírus",
+  "versao": "1.0",
+  "data": "2026-11-27",
+  "cores": {
+    "pelagem":        { "hex": "#D2652D", "uso": "destaque, botões, ícones" },
+    "pelagemTexto":   { "hex": "#A84A1C", "uso": "texto pequeno em destaque" },
+    "peloClaro":      { "hex": "#F7DFCD", "uso": "orelha interna, realces" },
+    "crina":          { "hex": "#1B1A1E", "uso": "texto principal, focinho" },
+    "noite":          { "hex": "#14161C", "uso": "fundo escuro de marca" },
+    "cerrado":        { "hex": "#EDEFE6", "uso": "fundo claro" },
+    "seguro":         { "hex": "#257A4C", "uso": "estado: protegido" },
+    "ameaca":         { "hex": "#B3264A", "uso": "estado: ameaça" },
+    "pausado":        { "hex": "#8C8F87", "uso": "estado: proteção pausada" }
+  },
+  "temas": {
+    "claro": {
+      "fundo": "#EDEFE6", "superficie": "#FFFFFF", "texto": "#1B1A1E", "textoSuave": "#5E6159",
+      "linha": "#D6D9CD", "destaque": "#D2652D", "destaqueTexto": "#A84A1C", "destaqueSuave": "#F7DFCD",
+      "seguro": "#257A4C", "ameaca": "#B3264A"
+    },
+    "escuro": {
+      "fundo": "#121317", "superficie": "#1B1C22", "texto": "#E9EBE2", "textoSuave": "#9DA096",
+      "linha": "#2A2C33", "destaque": "#E87B3F", "destaqueTexto": "#E87B3F", "destaqueSuave": "#3B2418",
+      "seguro": "#4CC283", "ameaca": "#E25A7A"
+    }
+  },
+  "fontes": {
+    "titulo": { "familia": "Unbounded", "pesos": [500, 700, 800], "reserva": "Segoe UI Variable Display" },
+    "texto":  { "familia": "Instrument Sans", "pesos": [400, 500, 600], "reserva": "Segoe UI Variable Text" },
+    "dados":  { "familia": "JetBrains Mono", "pesos": [400, 600], "reserva": "Cascadia Mono" }
+  },
+  "escalaPx": [12, 14, 16, 20, 26, 36, 56],
+  "raioPx": { "controle": 10, "cartao": 14, "iconeApp": "22% do lado" }
+}

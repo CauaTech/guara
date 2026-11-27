@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apoie o Guará Antivírus</title>
+<meta name="description" content="O Guará é um antivírus gratuito e de código aberto. Ajude a manter a base de ameaças no ar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<!--
+  COMO EDITAR ESTA PÁGINA
+  1. Troque "sua-chave-pix@exemplo" pela chave Pix real (procure PIX_AQUI).
+  2. Troque os links "#" dos botões de apoio mensal (procure LINK_APOIO_MENSAL).
+  3. Atualize meta, valor arrecadado e apoiadores (procure META_DO_MES).
+  4. Atualize a tabela de custos todo mês (procure CUSTOS_DO_MES).
+-->
+<style>
+:root{
+  --bg:#EDEFE6; --surface:#FFFFFF; --ink:#1B1A1E; --muted:#5E6159; --line:#D6D9CD;
+  --fur:#D2652D; --fur-text:#A84A1C; --fur-soft:#F7DFCD; --night:#14161C; --night-fg:#EDEFE6;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121317; --surface:#1B1C22; --ink:#E9EBE2; --muted:#9DA096; --line:#2A2C33;
+  --fur:#E87B3F; --fur-text:#E87B3F; --fur-soft:#3B2418; --night:#0B0C10; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.top{background:var(--night);color:var(--night-fg)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.nav svg{height:34px;width:auto}
+.nav a.dl{font-weight:600;text-decoration:none;border:1px solid color-mix(in srgb,var(--night-fg) 30%,transparent);padding:8px 14px;border-radius:10px;font-size:.92rem}
+.hero{padding-block:56px 72px;display:grid;gap:22px}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800}
+.hero h1 span{color:var(--fur)}
+.hero p{font-size:1.15rem;opacity:.85}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:600 1rem var(--f-body);border:0;border-radius:12px;padding:14px 22px;cursor:pointer;background:var(--fur);color:#1B1A1E;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--fur);outline-offset:2px}
+section{padding-block:64px;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fur-text);font-weight:600;display:block;margin-bottom:10px}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:28px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:10px;align-content:start;position:relative}
+.price{font-family:var(--f-display);font-size:1.8rem;font-weight:800}
+.price small{font-size:.9rem;color:var(--muted);font-weight:500}
+.feat{border:2px solid var(--fur)}
+.feat::before{content:"Mais escolhido";position:absolute;top:-12px;left:20px;background:var(--fur);color:#1B1A1E;font:600 .72rem var(--f-mono);padding:3px 10px;border-radius:999px}
+.goal{display:grid;gap:12px;max-width:640px}
+.goal h3{font-size:1.6rem}
+.bar{height:16px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fur)}
+.muted{color:var(--muted)}
+.pix{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.pix code{font-family:var(--f-mono);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;user-select:all;font-size:.95rem}
+table{width:100%;border-collapse:collapse}
+td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px}
+tfoot td{font-weight:600;border-bottom:0}
+.two{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.ic{width:42px;height:42px;border-radius:10px;background:var(--fur-soft);display:grid;place-items:center;font:600 1rem var(--f-mono)}
+details{border-bottom:1px solid var(--line);padding-block:16px}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+details p{margin-top:10px;color:var(--muted)}
+footer{background:var(--night);color:var(--night-fg);padding-block:40px;font-size:.92rem}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer svg{height:28px;width:auto}
+.tag{font:.72rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="lockup" viewBox="-4 -16 362 120">
+    <g transform="translate(-14.4 0) scale(0.9)">
+      <path d="M20 3 L42 36 L58 36 L80 3 L84 46 L64 70 L50 96 L36 70 L16 46 Z" fill="#D2652D"/>
+      <path d="M24 13 L37 36 L27 41 Z M76 13 L63 36 L73 41 Z" fill="#F7DFCD"/>
+      <path d="M32 55 L37 51 L42 55 L37 59 Z M58 55 L63 51 L68 55 L63 59 Z M37 71 L63 71 L50 96 Z" fill="#14161C"/>
+    </g>
+    <g transform="translate(76 -10.5)" fill="none" stroke="#EDEFE6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="55" r="18.5"/><path d="M43.8 36.5 V86 A18.8 18.8 0 0 1 9 95.4"/><path d="M66.5 36.5 V60 A18.65 18.65 0 0 0 103.8 60 M103.8 36.5 V73.5"/><circle cx="145" cy="55" r="18.5"/><path d="M163.8 36.5 V73.5"/><path d="M186.5 36.5 V73.5 M186.5 58 C186.5 44 195 36.5 210.5 36.5"/><circle cx="252" cy="55" r="18.5"/><path d="M270.8 36.5 V73.5 M250 18 L263 5"/></g>
+  </symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav"><svg viewBox="-4 -16 362 120" role="img" aria-label="Guará Antivírus"><use href="#lockup"/></svg><a class="dl" href="#">Baixar o Guará</a></nav>
+    <div class="hero">
+      <h1>O Guará é grátis.<br><span>Manter ele vivo não é.</span></h1>
+      <p>O Guará é um antivírus de código aberto, sem anúncio e sem versão paga. A proteção é igual para todo mundo. Quem pode apoiar paga os servidores, o certificado e as horas de pesquisa que mantêm a base de ameaças atualizada.</p>
+      <div class="ctas">
+        <a class="btn" href="#pix">Apoiar com Pix</a>
+        <a class="btn ghost" href="#faixas">Apoio mensal</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="meta"><div class="wrap">
+  <span class="eyebrow">Meta deste mês</span>
+  <!-- META_DO_MES: troque os números abaixo e a largura da barra (width: 42%) -->
+  <div class="goal">
+    <h3>R$ 1.260 de R$ 3.000</h3>
+    <div class="bar" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="42% da meta"><i style="width:42%"></i></div>
+    <p class="muted">42% da meta · 63 apoiadores · valores de exemplo</p>
+  </div>
+</div></section>
+
+<section id="faixas"><div class="wrap">
+  <span class="eyebrow">Apoio mensal</span>
+  <h2>Escolha uma faixa</h2>
+  <div class="grid">
+    <!-- LINK_APOIO_MENSAL: troque os href="#" pelos links do Apoia.se, Catarse ou GitHub Sponsors -->
+    <div class="card"><h3>Pegada</h3><div class="price">R$ 5<small>/mês</small></div><p>Seu nome na lista de apoiadores do site.</p><a class="btn ghost" href="#">Apoiar</a></div>
+    <div class="card feat"><h3>Faro</h3><div class="price">R$ 20<small>/mês</small></div><p>Seu nome dentro do programa, na tela Sobre, e acesso antecipado às versões beta.</p><a class="btn" href="#">Apoiar</a></div>
+    <div class="card"><h3>Território</h3><div class="price">R$ 50<small>/mês</small></div><p>Tudo acima, canal direto com a equipe e voto no que priorizar.</p><a class="btn ghost" href="#">Apoiar</a></div>
+    <div class="card"><h3>Empresas e ONGs</h3><div class="price">Sob conversa</div><p>Logo na página de patrocinadores e relatório mensal de ameaças vistas no Brasil.</p><a class="btn ghost" href="#contato">Falar com a equipe</a></div>
+  </div>
+</div></section>
+
+<section id="pix"><div class="wrap two">
+  <div>
+    <span class="eyebrow">Apoio único</span>
+    <h2>Qualquer valor por Pix</h2>
+    <p class="muted">Não precisa de cadastro. Copie a chave e use o app do seu banco.</p>
+    <!-- PIX_AQUI -->
+    <div class="pix"><code id="pixkey">sua-chave-pix@exemplo</code><button class="btn" type="button" id="copypix">Copiar chave Pix</button></div>
+  </div>
+  <div>
+    <span class="eyebrow">Transparência</span>
+    <h2>Para onde vai o dinheiro</h2>
+    <!-- CUSTOS_DO_MES -->
+    <table>
+      <tr><td>Servidores de atualização da base de hashes</td><td>R$ 900</td></tr>
+      <tr><td>Certificado de assinatura de código</td><td>R$ 250</td></tr>
+      <tr><td>Máquinas de análise e testes de falso positivo</td><td>R$ 600</td></tr>
+      <tr><td>Domínio, e-mail e site</td><td>R$ 50</td></tr>
+      <tr><td>Horas de manutenção da equipe</td><td>R$ 1.200</td></tr>
+      <tfoot><tr><td>Total do mês</td><td>R$ 3.000</td></tr></tfoot>
+    </table>
+    <p class="tag" style="margin-top:10px">valores de exemplo · relatório completo publicado todo dia 5</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">Sem dinheiro?</span>
+  <h2>Também dá para ajudar</h2>
+  <div class="grid">
+    <div class="card"><span class="ic">#</span><h3>Enviar amostras</h3><p>Pesquisadores podem enviar hashes e amostras novas para a base.</p></div>
+    <div class="card"><span class="ic">!</span><h3>Reportar engano</h3><p>Um clique dentro do programa. Cada correção protege milhares de pessoas.</p></div>
+    <div class="card"><span class="ic">β</span><h3>Testar a beta</h3><p>Rodar a versão nova e contar o que quebrou.</p></div>
+    <div class="card"><span class="ic">↗</span><h3>Divulgar e traduzir</h3><p>Compartilhar, gravar tutorial, traduzir o programa.</p></div>
+  </div>
+</div></section>
+
+<section id="duvidas"><div class="wrap">
+  <span class="eyebrow">Dúvidas</span>
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Se eu não apoiar, perco alguma proteção?</summary><p>Não. A proteção é exatamente a mesma para quem apoia e para quem não apoia. Sempre vai ser.</p></details>
+  <details><summary>Posso cancelar o apoio mensal?</summary><p>Sim, a qualquer momento, direto na plataforma onde você assinou. Sem multa e sem pergunta.</p></details>
+  <details><summary>Como sei que o dinheiro vai para o projeto?</summary><p>Todo mês publicamos quanto entrou, quanto saiu e para onde foi, com comprovantes dos maiores gastos.</p></details>
+  <details><summary>Vocês aceitam patrocínio de empresa?</summary><p>Sim, desde que a empresa não peça nada que mude o que o Guará detecta ou deixa de detectar. Patrocínio nunca compra exceção na base.</p></details>
+  <details id="contato"><summary>Como falo com a equipe?</summary><p>Escreva para [e-mail do projeto].</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><svg viewBox="-4 -16 362 120" role="img" aria-label="Guará Antivírus"><use href="#lockup"/></svg><span>Antivírus livre para Windows · código aberto · feito no Brasil</span></div></footer>
+
+<script>
+(function(){
+  var b=document.getElementById("copypix"), k=document.getElementById("pixkey");
+  function sel(){var r=document.createRange();r.selectNodeContents(k);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selecionado, use Ctrl+C"}
+  b.addEventListener("click",function(){
+    try{navigator.clipboard.writeText(k.textContent).then(function(){b.textContent="Chave copiada";setTimeout(function(){b.textContent="Copiar chave Pix"},1800)},sel)}catch(e){sel()}
+  });
+})();
+</script>
+</body>
+</html>

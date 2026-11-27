@@ -3,183 +3,206 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Paleta oficial do kit de marca (v1.0) -->
+                <ResourceDictionary Source="Guara.Cores.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
-        <!-- ===== Paleta (tema escuro) ===== -->
-        <SolidColorBrush x:Key="CorFundo" Color="#0B101B"/>
-        <SolidColorBrush x:Key="CorSidebar" Color="#0F1626"/>
-        <SolidColorBrush x:Key="CorCard" Color="#151D2E"/>
-        <SolidColorBrush x:Key="CorCardHover" Color="#1A2438"/>
-        <SolidColorBrush x:Key="CorBorda" Color="#232D42"/>
-        <SolidColorBrush x:Key="CorTexto" Color="#E8EDF7"/>
-        <SolidColorBrush x:Key="CorTextoFraco" Color="#8A94AC"/>
-        <SolidColorBrush x:Key="CorAcento" Color="#2DD4A7"/>
-        <SolidColorBrush x:Key="CorAcentoEscuro" Color="#0E3B30"/>
-        <SolidColorBrush x:Key="CorPerigo" Color="#F0506E"/>
-        <SolidColorBrush x:Key="CorAviso" Color="#E8B341"/>
+            <!-- ===== Tema escuro do app, apontando para as cores da marca ===== -->
+            <SolidColorBrush x:Key="CorFundo" Color="{StaticResource GuaraFundoEscuro}"/>
+            <SolidColorBrush x:Key="CorSidebar" Color="{StaticResource GuaraNoite}"/>
+            <SolidColorBrush x:Key="CorCard" Color="{StaticResource GuaraSuperficieEscuro}"/>
+            <SolidColorBrush x:Key="CorCardHover" Color="#22242B"/>
+            <SolidColorBrush x:Key="CorBorda" Color="{StaticResource GuaraLinhaEscuro}"/>
+            <SolidColorBrush x:Key="CorTexto" Color="{StaticResource GuaraTextoEscuro}"/>
+            <SolidColorBrush x:Key="CorTextoFraco" Color="{StaticResource GuaraTextoSuaveEscuro}"/>
+            <SolidColorBrush x:Key="CorAcento" Color="{StaticResource GuaraDestaqueEscuro}"/>
+            <SolidColorBrush x:Key="CorAcentoEscuro" Color="#2C1D12"/>
+            <SolidColorBrush x:Key="CorPerigo" Color="{StaticResource GuaraAmeacaEscuro}"/>
+            <SolidColorBrush x:Key="CorAviso" Color="{StaticResource GuaraDestaqueEscuro}"/>
+            <SolidColorBrush x:Key="CorSeguro" Color="{StaticResource GuaraSeguroEscuro}"/>
+            <!-- Texto sobre botão laranja: sempre Crina, nunca branco (regra do manual) -->
+            <SolidColorBrush x:Key="CorTextoSobreAcento" Color="{StaticResource GuaraCrina}"/>
 
-        <!-- ===== Tipografia ===== -->
-        <Style x:Key="TextoTitulo" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="22"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
-        </Style>
-        <Style x:Key="TextoNormal" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
-        </Style>
-        <Style x:Key="TextoFraco" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="{StaticResource CorTextoFraco}"/>
-        </Style>
-        <Style x:Key="TextoNumeroGrande" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="28"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
-        </Style>
+            <!-- ===== Fontes da marca (embutidas; licença OFL em Recursos/Fontes) ===== -->
+            <FontFamily x:Key="FonteTitulo">pack://application:,,,/Recursos/Fontes/#Unbounded</FontFamily>
+            <FontFamily x:Key="FonteTexto">pack://application:,,,/Recursos/Fontes/#Instrument Sans</FontFamily>
+            <FontFamily x:Key="FonteDados">pack://application:,,,/Recursos/Fontes/#JetBrains Mono</FontFamily>
 
-        <!-- ===== Card ===== -->
-        <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource CorCard}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource CorBorda}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="20"/>
-        </Style>
+            <!-- ===== Tipografia ===== -->
+            <Style x:Key="TextoTitulo" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource FonteTitulo}"/>
+                <Setter Property="FontSize" Value="19"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
+            </Style>
+            <Style x:Key="TextoNormal" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
+            </Style>
+            <Style x:Key="TextoFraco" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTextoFraco}"/>
+            </Style>
+            <Style x:Key="TextoNumeroGrande" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource FonteTitulo}"/>
+                <Setter Property="FontSize" Value="26"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
+            </Style>
+            <!-- Caminhos de arquivo e hashes: sempre em mono -->
+            <Style x:Key="TextoDados" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource FonteDados}"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
+            </Style>
 
-        <!-- ===== Botões ===== -->
-        <Style x:Key="BotaoBase" TargetType="Button">
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="16,9"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="fundo" Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="fundo" Property="Opacity" Value="0.85"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="fundo" Property="Opacity" Value="0.4"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="BotaoPrimario" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
-            <Setter Property="Background" Value="{StaticResource CorAcento}"/>
-            <Setter Property="Foreground" Value="#06251C"/>
-        </Style>
-        <Style x:Key="BotaoPerigo" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
-            <Setter Property="Background" Value="{StaticResource CorPerigo}"/>
-            <Setter Property="Foreground" Value="#2B0710"/>
-        </Style>
-        <Style x:Key="BotaoFantasma" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource CorBorda}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-        </Style>
+            <!-- ===== Card ===== -->
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource CorCard}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource CorBorda}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="{StaticResource GuaraRaioCartao}"/>
+                <Setter Property="Padding" Value="20"/>
+            </Style>
 
-        <!-- ===== Item do menu lateral ===== -->
-        <Style x:Key="ItemMenu" TargetType="RadioButton">
-            <Setter Property="Foreground" Value="{StaticResource CorTextoFraco}"/>
-            <Setter Property="FontSize" Value="13.5"/>
-            <Setter Property="FontWeight" Value="Medium"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="fundo" CornerRadius="9" Padding="14,11" Margin="10,2"
-                                Background="Transparent">
-                            <StackPanel Orientation="Horizontal">
-                                <Border x:Name="indicador" Width="3" CornerRadius="2" Margin="0,0,11,0"
-                                        Background="Transparent"/>
-                                <ContentPresenter VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="fundo" Property="Background" Value="{StaticResource CorCardHover}"/>
-                            </Trigger>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="fundo" Property="Background" Value="{StaticResource CorCardHover}"/>
-                                <Setter TargetName="indicador" Property="Background" Value="{StaticResource CorAcento}"/>
-                                <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+            <!-- ===== Botões ===== -->
+            <Style x:Key="BotaoBase" TargetType="Button">
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="16,9"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="fundo" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource GuaraRaio}" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="fundo" Property="Opacity" Value="0.85"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="fundo" Property="Opacity" Value="0.4"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="BotaoPrimario" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+                <Setter Property="Background" Value="{StaticResource CorAcento}"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTextoSobreAcento}"/>
+            </Style>
+            <Style x:Key="BotaoPerigo" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+                <Setter Property="Background" Value="{StaticResource CorPerigo}"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTextoSobreAcento}"/>
+            </Style>
+            <Style x:Key="BotaoFantasma" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource CorBorda}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
 
-        <!-- ===== Caixa de texto ===== -->
-        <Style x:Key="CaixaTexto" TargetType="TextBox">
-            <Setter Property="Background" Value="{StaticResource CorFundo}"/>
-            <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
-            <Setter Property="CaretBrush" Value="{StaticResource CorTexto}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource CorBorda}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,8"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8">
-                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
-                                          VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+            <!-- ===== Item do menu lateral ===== -->
+            <Style x:Key="ItemMenu" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="{StaticResource CorTextoFraco}"/>
+                <Setter Property="FontSize" Value="13.5"/>
+                <Setter Property="FontWeight" Value="Medium"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="fundo" CornerRadius="{StaticResource GuaraRaio}" Padding="14,11" Margin="10,2"
+                                    Background="Transparent">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border x:Name="indicador" Width="3" CornerRadius="2" Margin="0,0,11,0"
+                                            Background="Transparent"/>
+                                    <ContentPresenter VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="fundo" Property="Background" Value="{StaticResource CorCardHover}"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="fundo" Property="Background" Value="{StaticResource CorCardHover}"/>
+                                    <Setter TargetName="indicador" Property="Background" Value="{StaticResource CorAcento}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
-        <!-- ===== Lista ===== -->
-        <Style x:Key="Lista" TargetType="ListBox">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
-            <Setter Property="ItemContainerStyle">
-                <Setter.Value>
-                    <Style TargetType="ListBoxItem">
-                        <Setter Property="Margin" Value="0,3"/>
-                        <Setter Property="Padding" Value="0"/>
-                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="ListBoxItem">
-                                    <Border x:Name="fundo" Background="{StaticResource CorFundo}"
-                                            BorderBrush="{StaticResource CorBorda}" BorderThickness="1"
-                                            CornerRadius="9" Padding="14,10">
-                                        <ContentPresenter/>
-                                    </Border>
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="fundo" Property="Background" Value="{StaticResource CorCardHover}"/>
-                                        </Trigger>
-                                        <Trigger Property="IsSelected" Value="True">
-                                            <Setter TargetName="fundo" Property="BorderBrush" Value="{StaticResource CorAcento}"/>
-                                            <Setter TargetName="fundo" Property="Background" Value="{StaticResource CorCardHover}"/>
-                                        </Trigger>
-                                    </ControlTemplate.Triggers>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </Setter.Value>
-            </Setter>
-        </Style>
+            <!-- ===== Caixa de texto ===== -->
+            <Style x:Key="CaixaTexto" TargetType="TextBox">
+                <Setter Property="Background" Value="{StaticResource CorFundo}"/>
+                <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
+                <Setter Property="CaretBrush" Value="{StaticResource CorTexto}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource CorBorda}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="10,8"/>
+                <Setter Property="FontSize" Value="12.5"/>
+                <Setter Property="FontFamily" Value="{StaticResource FonteDados}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{StaticResource GuaraRaio}">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                              VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
+            <!-- ===== Lista ===== -->
+            <Style x:Key="Lista" TargetType="ListBox">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Margin" Value="0,3"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="fundo" Background="{StaticResource CorFundo}"
+                                                BorderBrush="{StaticResource CorBorda}" BorderThickness="1"
+                                                CornerRadius="{StaticResource GuaraRaio}" Padding="14,10">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="fundo" Property="Background" Value="{StaticResource CorCardHover}"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="fundo" Property="BorderBrush" Value="{StaticResource CorAcento}"/>
+                                                <Setter TargetName="fundo" Property="Background" Value="{StaticResource CorCardHover}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

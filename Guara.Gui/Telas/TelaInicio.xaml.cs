@@ -29,18 +29,16 @@ public partial class TelaInicio : UserControl, IAtualizavel
 
         if (Servico.Base.Total == 0)
         {
-            txtStatus.Text = "Base de assinaturas vazia";
-            txtStatusDetalhe.Text = "Importe uma lista de hashes na aba \"Base de hashes\" para ativar a detecção.";
-            iconeStatus.Text = "⚠️";
+            txtStatus.Text = "A base de ameaças está vazia";
+            txtStatusDetalhe.Text = "Importe uma lista na aba \"Base de ameaças\" para eu começar a proteger.";
             aroStatus.BorderBrush = (Brush)FindResource("CorAviso");
             aroStatus.Background = Brushes.Transparent;
         }
         else
         {
-            txtStatus.Text = "Pronto para proteger";
-            txtStatusDetalhe.Text = $"{Servico.Base.Total:N0} assinaturas carregadas em memória.";
-            iconeStatus.Text = "🛡️";
-            aroStatus.BorderBrush = (Brush)FindResource("CorAcento");
+            txtStatus.Text = "Seu PC está protegido";
+            txtStatusDetalhe.Text = $"Conheço {Servico.Base.Total:N0} ameaças e estou de olho.";
+            aroStatus.BorderBrush = (Brush)FindResource("CorSeguro");
             aroStatus.Background = (Brush)FindResource("CorAcentoEscuro");
         }
     }

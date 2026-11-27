@@ -16,7 +16,7 @@ public partial class TelaBase : UserControl, IAtualizavel
     public void Atualizar()
     {
         var b = Servico.Base;
-        txtResumo.Text = $"{b.Total:N0} assinaturas carregadas";
+        txtResumo.Text = $"{b.Total:N0} ameaças conhecidas";
         txtDetalhe.Text = $"{b.TotalSha256:N0} SHA-256 · {b.TotalSha1:N0} SHA-1 · {b.TotalMd5:N0} MD5 — pasta: {Servico.PastaBase}";
 
         var linhas = Directory.EnumerateFiles(Servico.PastaBase, "*.txt")
@@ -48,8 +48,8 @@ public partial class TelaBase : UserControl, IAtualizavel
         }
         if (validas == 0)
         {
-            MessageBox.Show("Nenhum hash válido encontrado nesse arquivo.\n\n" +
-                "Formato esperado: um hash por linha (MD5, SHA-1 ou SHA-256), " +
+            MessageBox.Show("Não encontrei nenhum hash válido nesse arquivo.\n\n" +
+                "O formato que eu entendo: um hash por linha (MD5, SHA-1 ou SHA-256), " +
                 "opcionalmente seguido de vírgula e o nome da ameaça.",
                 "Guará", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
@@ -62,7 +62,7 @@ public partial class TelaBase : UserControl, IAtualizavel
         Servico.RecarregarBase();
         Atualizar();
 
-        MessageBox.Show($"{validas:N0} assinaturas importadas com sucesso!", "Guará",
+        MessageBox.Show($"Importei {validas:N0} assinaturas. Agora conheço {Servico.Base.Total:N0} ameaças.", "Guará",
             MessageBoxButton.OK, MessageBoxImage.Information);
     }
 

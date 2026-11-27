@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guará Antivírus — Manual da Marca</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: manual de marca em capítulos largos; o guará vigia o cerrado à noite, então o hero é noturno e o destaque é o ruivo da pelagem. */
+:root{
+  --bg:#EDEFE6; --surface:#FFFFFF; --ink:#1B1A1E; --muted:#5E6159; --line:#D6D9CD;
+  --fur:#D2652D; --fur-text:#A84A1C; --fur-soft:#F7DFCD; --safe:#257A4C; --danger:#B3264A;
+  --hero:#14161C; --hero-fg:#EDEFE6; --taskbar:#202124; --taskbar-fg:#F1F1F1;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", Consolas, "Courier New", monospace;
+  --wc:var(--ink);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121317; --surface:#1B1C22; --ink:#E9EBE2; --muted:#9DA096; --line:#2A2C33;
+  --fur:#E87B3F; --fur-text:#E87B3F; --fur-soft:#3B2418; --safe:#4CC283; --danger:#E25A7A;
+  --hero:#0B0C10; --hero-fg:#E9EBE2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121317; --surface:#1B1C22; --ink:#E9EBE2; --muted:#9DA096; --line:#2A2C33;
+  --fur:#E87B3F; --fur-text:#E87B3F; --fur-soft:#3B2418; --safe:#4CC283; --danger:#E25A7A;
+  --hero:#0B0C10; --hero-fg:#E9EBE2; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0;max-width:65ch}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fur-text);font-weight:600}
+.head{display:grid;gap:12px;margin-bottom:40px}
+.lead{color:var(--muted);font-size:1.08rem}
+.mono{font-family:var(--f-mono)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:10px;align-content:start;min-width:0}
+.sub{margin-block:40px 16px}
+.example{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:.93rem}
+table.t th{text-align:left;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+table.t td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--safe) 16%,transparent);color:var(--safe)}
+.pill.no{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
+.pill.mid{background:var(--fur-soft);color:var(--fur-text)}
+svg.mk{display:block}
+
+/* HERO */
+.hero{background:var(--hero);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 64px);padding-bottom:64px;overflow:hidden;position:relative;--wc:var(--hero-fg)}
+.hero .wrap{display:grid;gap:28px;position:relative;z-index:1}
+.brand{display:flex;align-items:flex-end;gap:clamp(14px,3vw,28px);flex-wrap:wrap}
+.brand .m{height:clamp(84px,14vw,140px);width:auto}
+.brand .w{height:clamp(70px,12vw,124px);width:auto}
+.brand small{display:block;font-family:var(--f-display);font-size:.8rem;letter-spacing:.32em;opacity:.7;margin-top:8px}
+.tagline{font-size:clamp(1.15rem,2.4vw,1.5rem);max-width:36ch;font-weight:500}
+.tagline b{color:var(--fur)}
+.hashrain{position:absolute;inset:0;font-family:var(--f-mono);font-size:12px;line-height:1.7;color:var(--hero-fg);opacity:.07;white-space:pre;overflow:hidden;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--f-mono);font-size:.8rem;border:1px solid color-mix(in srgb,var(--hero-fg) 25%,transparent);border-radius:999px;padding:6px 12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem}
+.toc a{color:var(--hero-fg);opacity:.75;text-decoration:none;border-bottom:1px solid transparent}
+.toc a:hover{opacity:1;border-bottom-color:var(--fur)}
+
+/* NOME */
+.name-main{background:var(--fur-soft);border-color:transparent}
+.name-main .big{font-family:var(--f-display);font-size:2.4rem;font-weight:800}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--ink);color:var(--bg);justify-self:start}
+.alt .big{font-family:var(--f-display);font-size:1.6rem;font-weight:700}
+.also{margin-top:20px;color:var(--muted);font-size:.92rem}
+
+/* LOGO */
+.logo-tile{border-radius:14px;padding:32px 24px;display:grid;place-items:center;gap:14px;min-height:210px;border:1px solid var(--line)}
+.lt-light{background:#EDEFE6;--wc:#1B1A1E}
+.lt-dark{background:#14161C;--wc:#EDEFE6}
+.lt-fur{background:#F7DFCD;--wc:#1B1A1E}
+.logo-tile .cap{font-family:var(--f-mono);font-size:.75rem;color:#5E6159}
+.lt-dark .cap{color:#9DA096}
+.lockup-h{width:min(100%,260px);height:auto}
+.lockup-v{width:min(100%,130px);height:auto}
+.appicon{width:96px;height:96px;border-radius:22px;background:#EDEFE6;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.appicon svg{width:66%;height:66%}
+.sizes{display:flex;align-items:end;gap:18px}
+.plates{display:grid;gap:12px}
+.plate{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.plate .n{font-family:var(--f-mono);font-weight:600;background:var(--fur);color:#1B1A1E;border-radius:8px;height:44px;display:grid;place-items:center}
+.note{font-size:.9rem;color:var(--muted)}
+
+/* USO */
+.clear{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;place-items:center}
+.clear-box{position:relative;padding:28px;outline:2px dashed color-mix(in srgb,var(--fur) 70%,transparent);outline-offset:0}
+.clear-box svg{width:min(70vw,300px);height:auto}
+.clear-box .x{position:absolute;font-family:var(--f-mono);font-size:.75rem;color:var(--fur-text);font-weight:600}
+.minis{display:grid;gap:14px}
+.mini{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.mini b{font-family:var(--f-mono);font-size:.85rem;font-variant-numeric:tabular-nums}
+.dont-tile{position:relative;border-radius:14px;border:1px solid var(--line);background:#EDEFE6;min-height:150px;display:grid;place-items:center;padding:20px;overflow:hidden;--wc:#1B1A1E}
+.dont-tile svg{width:min(100%,190px);height:auto}
+.dont-tile::after{content:"✕";position:absolute;top:10px;right:12px;width:26px;height:26px;border-radius:50%;background:#B3264A;color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.dont-cap{font-size:.9rem;margin-top:10px}
+
+/* CORES */
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .c{height:100px}
+.sw .t{padding:14px 16px;display:grid;gap:2px}
+.sw .t b{font-family:var(--f-display);font-size:.95rem}
+.sw .t span{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.pair{display:inline-grid;place-items:center;width:64px;height:36px;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--line)}
+
+/* TIPO */
+.type-row{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:baseline;padding-block:22px;border-bottom:1px solid var(--line)}
+.type-row .k{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.type-row .s{min-width:0;overflow-wrap:anywhere}
+@media (max-width:620px){.type-row{grid-template-columns:1fr;gap:6px}}
+
+/* VOZ */
+.do,.dont{border-left:4px solid var(--safe)}
+.dont{border-left-color:var(--danger)}
+.do h3{color:var(--safe)} .dont h3{color:var(--danger)}
+ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.quote{font-family:var(--f-display);font-size:1.15rem;font-weight:500;line-height:1.35}
+.bad-txt{color:var(--danger);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* BANDEJA */
+.taskbar{background:var(--taskbar);color:var(--taskbar-fg);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:18px;justify-content:flex-end;font-family:"Segoe UI",var(--f-body);font-size:.82rem;flex-wrap:wrap}
+.taskbar .clock{text-align:right;line-height:1.3}
+.tray{display:flex;gap:14px;align-items:center}
+.tray svg{width:20px;height:20px}
+.states{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:20px}
+.state{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+.state svg{width:56px;height:56px}
+
+/* NOTIFICAÇÕES */
+.toast{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,.10);min-width:0}
+.toast .app{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted)}
+.toast .app svg{width:16px;height:16px}
+.toast h4{margin:0;font-size:.98rem;font-family:var(--f-body);font-weight:600}
+.toast p{font-size:.9rem;color:var(--muted)}
+.toast .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.toast .acts span{font-size:.82rem;padding:6px 12px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.toast .acts span.pri{background:var(--fur);color:#1B1A1E;border-color:transparent;font-weight:600}
+.rule{font-family:var(--f-mono);font-size:.74rem;color:var(--fur-text)}
+
+/* APP MOCK */
+.win{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.win-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--f-display);font-weight:700}
+.win-bar svg.mk{width:24px;height:24px}
+.win-bar svg.wd{height:20px;width:auto}
+.win-bar .dots{margin-left:auto;display:flex;gap:6px}
+.win-bar .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.app-body{display:grid;grid-template-columns:200px 1fr;min-height:340px}
+.side{border-right:1px solid var(--line);padding:16px;display:grid;gap:4px;align-content:start;font-size:.92rem}
+.side span{padding:8px 12px;border-radius:8px;color:var(--muted)}
+.side span.on{background:var(--fur-soft);color:var(--ink);font-weight:600}
+.main{padding:28px;display:grid;gap:22px;align-content:start;min-width:0}
+.status{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--safe);position:relative}
+.ring::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
+.ring svg{position:relative;z-index:1;width:34px}
+.status h3{font-size:1.4rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:var(--f-mono);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.95rem;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--fur);color:#1B1A1E}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--fur);outline-offset:2px}
+.log{font-family:var(--f-mono);font-size:.78rem;background:var(--bg);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre;color:var(--muted)}
+.log .ok{color:var(--safe)} .log .bad{color:var(--danger)}
+@media (max-width:700px){.app-body{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);grid-auto-flow:column;overflow-x:auto}}
+.inst{display:grid;grid-template-columns:minmax(0,220px) 1fr}
+.inst-art{background:#EDEFE6;display:grid;place-items:center;padding:28px;--wc:#1B1A1E}
+.inst-art svg{width:120px;height:auto}
+.inst-main{padding:28px;display:grid;gap:14px;align-content:start}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.94rem}
+.chk i{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid var(--muted);margin-top:3px;display:grid;place-items:center;font-style:normal;font-size:.7rem;color:#1B1A1E}
+.chk i.on{background:var(--fur);border-color:var(--fur)}
+.chk small{display:block;color:var(--muted);font-size:.84rem}
+@media (max-width:620px){.inst{grid-template-columns:1fr}}
+
+/* APOIO */
+.tier{position:relative}
+.tier .price{font-family:var(--f-display);font-size:1.8rem;font-weight:800}
+.tier .price small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.tier.feat{border:2px solid var(--fur)}
+.tier.feat::before{content:"Mais escolhido";position:absolute;top:-12px;left:20px;background:var(--fur);color:#1B1A1E;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;font-family:var(--f-mono)}
+.goal{display:grid;gap:10px}
+.bar{height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:42%;background:var(--fur)}
+.costs{width:100%;border-collapse:collapse;font-size:.93rem}
+.costs td{padding:10px 0;border-bottom:1px solid var(--line)}
+.costs td:last-child{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.pix{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pix code{font-family:var(--f-mono);background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;user-select:all}
+.help .ic{width:40px;height:40px;border-radius:10px;background:var(--fur-soft);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;color:var(--ink)}
+
+/* REDES */
+.posts{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.post{aspect-ratio:1/1;max-width:100%;border-radius:12px;container-type:inline-size;padding:8cqw;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.post.p1{background:#14161C;color:#EDEFE6;--wc:#EDEFE6}
+.post.p2{background:#D2652D;color:#1B1A1E;--wc:#1B1A1E}
+.post.p3{background:#EDEFE6;color:#1B1A1E;--wc:#1B1A1E}
+.post .h{font-family:var(--f-display);font-weight:800;font-size:9.5cqw;line-height:1.08}
+.post .s{font-size:5cqw;opacity:.8}
+.post svg.mk{width:22cqw;height:auto}
+.post svg.wd{width:30cqw;height:auto}
+.post .row{display:flex;justify-content:space-between;align-items:center;gap:4cqw}
+.post .tiers{display:grid;gap:2cqw;font-family:var(--f-mono);font-size:5cqw;font-weight:600}
+.bio{font-size:.95rem}
+.bio dt{font-family:var(--f-mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:14px}
+.bio dd{margin:4px 0 0}
+
+/* LANÇAMENTO */
+.phases{display:grid;gap:0}
+.phase{display:grid;grid-template-columns:150px 1fr;gap:24px;padding-block:22px;border-bottom:1px solid var(--line)}
+.phase .when{font-family:var(--f-mono);font-size:.8rem;color:var(--fur-text);font-weight:600}
+.phase .when b{display:block;font-family:var(--f-display);color:var(--ink);font-size:1.05rem;margin-top:4px}
+@media (max-width:620px){.phase{grid-template-columns:1fr;gap:8px}}
+
+/* ARQUIVOS */
+.tree{font-family:var(--f-mono);font-size:.82rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;overflow-x:auto;white-space:pre;line-height:1.75}
+.tree .d{color:var(--fur-text);font-weight:600}
+.tree .c{color:var(--muted)}
+
+footer{padding-block:48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.hashrain{animation:drift 60s linear infinite}@keyframes drift{to{transform:translateY(-30%)}}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Símbolo: cabeça do lobo-guará de frente. Cores por variável: --mf pelagem, --me orelha interna, --md olhos e focinho. -->
+    <symbol id="mark" viewBox="0 0 100 100">
+      <path d="M20 3 L42 36 L58 36 L80 3 L84 46 L64 70 L50 96 L36 70 L16 46 Z" style="fill:var(--mf,#D2652D)"/>
+      <path d="M24 13 L37 36 L27 41 Z M76 13 L63 36 L73 41 Z" style="fill:var(--me,#F7DFCD)"/>
+      <path d="M32 55 L37 51 L42 55 L37 59 Z M58 55 L63 51 L68 55 L63 59 Z M37 71 L63 71 L50 96 Z" style="fill:var(--md,#1B1A1E)"/>
+      <path d="M44 36 L50 46 L56 36 Z" style="fill:var(--md,#1B1A1E);fill-opacity:.45"/>
+    </symbol>
+    <!-- Logotipo desenhado (não é fonte): traço único, pontas redondas. -->
+    <symbol id="word" viewBox="-2 -4 282 118">
+      <g fill="none" style="stroke:var(--wc,#1B1A1E)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="25" cy="55" r="18.5"/><path d="M43.8 36.5 V86 A18.8 18.8 0 0 1 9 95.4"/>
+        <path d="M66.5 36.5 V60 A18.65 18.65 0 0 0 103.8 60 M103.8 36.5 V73.5"/>
+        <circle cx="145" cy="55" r="18.5"/><path d="M163.8 36.5 V73.5"/>
+        <path d="M186.5 36.5 V73.5 M186.5 58 C186.5 44 195 36.5 210.5 36.5"/>
+        <circle cx="252" cy="55" r="18.5"/><path d="M270.8 36.5 V73.5 M250 18 L263 5"/>
+      </g>
+    </symbol>
+    <symbol id="lockup" viewBox="-4 -16 362 120">
+      <g transform="translate(-14.4 0) scale(0.9)"><use href="#mark" width="100" height="100"/></g>
+      <g transform="translate(76 -10.5)"><use href="#word" x="-2" y="-4" width="282" height="118"/></g>
+    </symbol>
+    <symbol id="lockup-v" viewBox="-6 -4 289 266">
+      <g transform="translate(68.5 0) scale(1.4)"><use href="#mark" width="100" height="100"/></g>
+      <g transform="translate(0 150)"><use href="#word" x="-2" y="-4" width="282" height="118"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="hashrain" id="rain" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--fur)">Manual da marca · v1.0</span>
+    <div class="brand">
+      <svg class="m" viewBox="0 0 100 100" role="img" aria-label="Símbolo do Guará"><use href="#mark"/></svg>
+      <div><svg class="w" viewBox="-2 -4 282 118" role="img" aria-label="guará"><use href="#word"/></svg><small>ANTIVÍRUS LIVRE</small></div>
+    </div>
+    <p class="tagline">De olho no seu Windows, a noite toda. <b>De graça, de código aberto, feito por quem pesquisa ameaça.</b></p>
+    <div class="chips">
+      <span class="chip">base de hashes de grande escala</span>
+      <span class="chip">sem assinatura paga</span>
+      <span class="chip">sem anúncios</span>
+      <span class="chip">mantido pela comunidade</span>
+    </div>
+    <nav class="toc" aria-label="Capítulos">
+      <a href="#nome">Nome</a><a href="#simbolo">Símbolo</a><a href="#uso">Uso do logo</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#voz">Voz</a><a href="#bandeja">Bandeja</a><a href="#avisos">Notificações</a><a href="#telas">Telas</a><a href="#apoie">Apoio</a><a href="#redes">Redes</a><a href="#lancamento">Lançamento</a><a href="#arquivos">Arquivos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="nome"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Nome</span>
+    <h2>Por que “Guará”</h2>
+    <p class="lead">O lobo-guará é o maior canídeo da América do Sul e vive no cerrado. Caça à noite, sozinho, guiado pelas orelhas enormes e pelo faro. Está na nota de 200 reais, então quase todo brasileiro reconhece. E o nome soa como “guarda”: diz o que o programa faz antes de qualquer explicação.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card name-main">
+      <span class="tag">Escolhido</span>
+      <div class="big">Guará</div>
+      <p>Domínios para verificar: <span class="mono">guara-antivirus.org</span>, <span class="mono">guaraav.org</span>. Sem acento em URL e em nome de arquivo (<span class="mono">guara.exe</span>). Por escrito, sempre “Guará Antivírus” na primeira menção, para não confundir com a cidade do DF ou com guaraná na busca.</p>
+    </div>
+    <div class="card alt">
+      <span class="tag">Reserva</span>
+      <div class="big">Jabuti</div>
+      <p>Casco e vida longa. Plano B se “Guará” já estiver registrado para software no INPI.</p>
+    </div>
+    <div class="card alt">
+      <span class="tag">Reserva</span>
+      <div class="big">Lince</div>
+      <p>Funciona em vários idiomas. Opção se o foco virar público internacional.</p>
+    </div>
+  </div>
+  <p class="also">Também considerados: Tatu, Vigia, Ouriço, Muralha, Sentinela.</p>
+</div></section>
+
+<section id="simbolo"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Símbolo e logotipo</span>
+    <h2>Orelhas em pé, focinho preto</h2>
+    <p class="lead">O símbolo é a cabeça do guará de frente, feita só de triângulos. Dois traços separam o guará de uma raposa qualquer: o focinho todo preto e o interior claro das orelhas. O logotipo “guará” foi desenhado em traço único e não depende de fonte instalada.</p>
+  </div>
+  <div class="grid g3" style="margin-bottom:28px">
+    <div class="logo-tile lt-light"><svg class="lockup-h" viewBox="-4 -16 362 120" role="img" aria-label="Logo horizontal em fundo claro"><use href="#lockup"/></svg><span class="cap">horizontal · fundo claro</span></div>
+    <div class="logo-tile lt-dark"><svg class="lockup-h" viewBox="-4 -16 362 120" role="img" aria-label="Logo horizontal em fundo escuro"><use href="#lockup"/></svg><span class="cap">horizontal · fundo escuro</span></div>
+    <div class="logo-tile lt-light"><svg class="lockup-v" viewBox="-6 -4 289 266" role="img" aria-label="Logo vertical"><use href="#lockup-v"/></svg><span class="cap">vertical · para avatar e capa</span></div>
+    <div class="logo-tile lt-fur">
+      <div class="sizes">
+        <div class="appicon"><svg viewBox="0 0 100 100"><use href="#mark"/></svg></div>
+        <div class="appicon" style="width:48px;height:48px;border-radius:11px"><svg viewBox="0 0 100 100"><use href="#mark"/></svg></div>
+        <div class="appicon" style="width:24px;height:24px;border-radius:6px;box-shadow:none"><svg viewBox="0 0 100 100"><use href="#mark"/></svg></div>
+      </div>
+      <span class="cap">ícone do app · 96 / 48 / 24 px</span>
+    </div>
+    <div class="logo-tile lt-light"><svg viewBox="0 0 100 100" style="width:96px;height:96px;--mf:#1B1A1E;--me:#EDEFE6;--md:#EDEFE6" role="img" aria-label="Símbolo monocromático"><use href="#mark"/></svg><span class="cap">mono · carimbo, gravação, 1 cor</span></div>
+    <div class="logo-tile lt-dark"><svg viewBox="-2 -4 282 118" style="width:200px;height:auto" role="img" aria-label="Logotipo só texto"><use href="#word"/></svg><span class="cap">só logotipo · quando o símbolo já aparece perto</span></div>
+  </div>
+
+  <h3 class="sub">Os quatro sentidos do Guará</h3>
+  <div class="grid g2">
+    <div class="plates">
+      <div class="plate"><span class="n">1</span><div><h3>Faro · hash</h3><p>Reconhece a ameaça pelo cheiro: compara o SHA-256 de cada arquivo com a base de hashes conhecidos. Rápido e sem falso positivo em amostra catalogada.</p></div></div>
+      <div class="plate"><span class="n">2</span><div><h3>Olhar · comportamento</h3><p>Observa o que o programa faz: criptografar arquivos em massa, mexer na inicialização, injetar código em outro processo.</p></div></div>
+    </div>
+    <div class="plates">
+      <div class="plate"><span class="n">3</span><div><h3>Toca · quarentena</h3><p>Leva o arquivo suspeito para um lugar isolado, sem apagar. A pessoa decide depois, com explicação clara do motivo.</p></div></div>
+      <div class="plate"><span class="n">4</span><div><h3>Orelhas · atualização</h3><p>Escuta a comunidade: novos hashes chegam várias vezes ao dia, em pacotes pequenos e assinados digitalmente.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="uso"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Uso do logo</span>
+    <h2>Espaço, tamanho mínimo e o que não fazer</h2>
+    <p class="lead">A medida X é a altura do focinho preto, um quarto da altura do símbolo. Nenhum texto, borda ou imagem entra nessa margem.</p>
+  </div>
+  <div class="grid g2" style="margin-bottom:32px">
+    <div class="clear" style="--wc:var(--ink)">
+      <div class="clear-box">
+        <span class="x" style="top:6px;left:50%">X</span><span class="x" style="bottom:6px;left:50%">X</span>
+        <span class="x" style="left:8px;top:45%">X</span><span class="x" style="right:8px;top:45%">X</span>
+        <svg viewBox="-4 -16 362 120" role="img" aria-label="Logo com área de proteção"><use href="#lockup"/></svg>
+      </div>
+    </div>
+    <div class="card minis" style="--wc:var(--ink)">
+      <h3>Tamanho mínimo</h3>
+      <div class="mini"><svg viewBox="0 0 100 100" style="width:16px;height:16px"><use href="#mark"/></svg><p><b>Símbolo · 16 px</b> na tela, 6 mm impresso. Abaixo disso o focinho some.</p></div>
+      <div class="mini"><svg viewBox="-4 -16 362 120" style="width:96px;height:auto"><use href="#lockup"/></svg><p><b>Horizontal · 96 px</b> de largura, 25 mm impresso.</p></div>
+      <div class="mini"><svg viewBox="-6 -4 289 266" style="width:44px;height:auto"><use href="#lockup-v"/></svg><p><b>Vertical · 44 px</b> de largura, 12 mm impresso.</p></div>
+    </div>
+  </div>
+  <div class="grid g3">
+    <div><div class="dont-tile"><svg viewBox="-4 -16 362 120" style="transform:scale(1.35,.75)"><use href="#lockup"/></svg></div><p class="dont-cap">Não esticar nem achatar.</p></div>
+    <div><div class="dont-tile"><svg viewBox="-4 -16 362 120" style="--mf:#2E6FD8;--me:#CFE0FA"><use href="#lockup"/></svg></div><p class="dont-cap">Não trocar a cor da pelagem.</p></div>
+    <div><div class="dont-tile"><svg viewBox="-4 -16 362 120" style="transform:rotate(-14deg)"><use href="#lockup"/></svg></div><p class="dont-cap">Não girar.</p></div>
+    <div><div class="dont-tile"><svg viewBox="-4 -16 362 120" style="filter:drop-shadow(4px 6px 3px rgba(0,0,0,.55))"><use href="#lockup"/></svg></div><p class="dont-cap">Não aplicar sombra, brilho ou contorno.</p></div>
+    <div><div class="dont-tile" style="background:#D2652D"><svg viewBox="-4 -16 362 120"><use href="#lockup"/></svg></div><p class="dont-cap">Não usar sobre a cor da pelagem: a cabeça some.</p></div>
+    <div><div class="dont-tile"><div style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 100 100" style="width:52px;height:52px"><use href="#mark"/></svg><span style="font-family:'Times New Roman',serif;font-size:2.2rem;color:#1B1A1E">Guará</span></div></div><p class="dont-cap">Não redigitar o nome com outra fonte.</p></div>
+  </div>
+</div></section>
+
+<section id="cores"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Cores</span>
+    <h2>Pelagem, crina e cerrado</h2>
+    <p class="lead">As cores vêm do próprio animal: o ruivo da pelagem é o destaque, o preto da crina e do focinho é o texto, o verde-claro do capim seco é o fundo. Verde e vermelho servem só para estado (seguro / ameaça). O vermelho de ameaça puxa para o rosa para não se confundir com o ruivo da marca.</p>
+  </div>
+  <div class="grid g4">
+    <div class="sw"><div class="c" style="background:#D2652D"></div><div class="t"><b>Pelagem</b><span>#D2652D · destaque, botões</span></div></div>
+    <div class="sw"><div class="c" style="background:#A84A1C"></div><div class="t"><b>Pelagem escura</b><span>#A84A1C · texto pequeno em destaque</span></div></div>
+    <div class="sw"><div class="c" style="background:#1B1A1E"></div><div class="t"><b>Crina</b><span>#1B1A1E · texto</span></div></div>
+    <div class="sw"><div class="c" style="background:#14161C"></div><div class="t"><b>Noite</b><span>#14161C · fundo escuro</span></div></div>
+    <div class="sw"><div class="c" style="background:#EDEFE6"></div><div class="t"><b>Cerrado</b><span>#EDEFE6 · fundo claro</span></div></div>
+    <div class="sw"><div class="c" style="background:#F7DFCD"></div><div class="t"><b>Pelo claro</b><span>#F7DFCD · orelha, realce</span></div></div>
+    <div class="sw"><div class="c" style="background:#257A4C"></div><div class="t"><b>Seguro</b><span>#257A4C · só estado</span></div></div>
+    <div class="sw"><div class="c" style="background:#B3264A"></div><div class="t"><b>Ameaça</b><span>#B3264A · só estado</span></div></div>
+  </div>
+
+  <h3 class="sub">Contraste (WCAG 2.1)</h3>
+  <div class="card scroll" style="padding:8px 20px">
+    <table class="t">
+      <thead><tr><th>Combinação</th><th>Amostra</th><th>Contraste</th><th>Uso permitido</th></tr></thead>
+      <tbody>
+        <tr><td>Crina sobre Cerrado</td><td><span class="pair" style="background:#EDEFE6;color:#1B1A1E">Aa</span></td><td class="mono">14,9 : 1</td><td><span class="pill ok">qualquer texto</span></td></tr>
+        <tr><td>Cerrado sobre Noite</td><td><span class="pair" style="background:#14161C;color:#EDEFE6">Aa</span></td><td class="mono">15,6 : 1</td><td><span class="pill ok">qualquer texto</span></td></tr>
+        <tr><td>Pelagem escura sobre Cerrado</td><td><span class="pair" style="background:#EDEFE6;color:#A84A1C">Aa</span></td><td class="mono">4,9 : 1</td><td><span class="pill ok">texto pequeno em destaque</span></td></tr>
+        <tr><td>Crina sobre Pelagem</td><td><span class="pair" style="background:#D2652D;color:#1B1A1E">Aa</span></td><td class="mono">4,6 : 1</td><td><span class="pill ok">texto de botão</span></td></tr>
+        <tr><td>Pelagem sobre Cerrado</td><td><span class="pair" style="background:#EDEFE6;color:#D2652D">Aa</span></td><td class="mono">3,2 : 1</td><td><span class="pill mid">só título grande e ícone</span></td></tr>
+        <tr><td>Branco sobre Pelagem</td><td><span class="pair" style="background:#D2652D;color:#FFFFFF">Aa</span></td><td class="mono">3,7 : 1</td><td><span class="pill no">evitar em texto</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section id="tipo"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Tipografia</span>
+    <h2>Três vozes, três funções</h2>
+    <p class="lead">As três fontes são gratuitas (licença OFL) e estão no Google Fonts. Dentro do programa, se não der para embutir as fontes, use Segoe UI Variable, que já vem no Windows 11.</p>
+  </div>
+  <div class="type-row"><span class="k">Títulos · Unbounded 800</span><span class="s" style="font-family:var(--f-display);font-size:2rem;font-weight:800">Seu PC está protegido</span></div>
+  <div class="type-row"><span class="k">Texto · Instrument Sans</span><span class="s" style="font-size:1.1rem">Encontramos 1 arquivo suspeito na pasta Downloads e levamos para a toca (quarentena). Nada foi apagado.</span></div>
+  <div class="type-row"><span class="k">Dados · JetBrains Mono</span><span class="s mono">sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span></div>
+  <div class="type-row"><span class="k">Escala</span><span class="s mono" style="font-size:.9rem">12 · 14 · 16 · 20 · 26 · 36 · 56 px</span></div>
+</div></section>
+
+<section id="voz"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Voz</span>
+    <h2>Fala como um amigo que entende de segurança</h2>
+    <p class="lead">Quem usa antivírus grátis normalmente já foi enganado por um falso: pop-up gritando, “seu PC tem 342 vírus”, botão de compra. O Guará é o contrário disso. O guará de verdade é tímido e foge do confronto, e a marca também: vigia em silêncio e só aparece quando precisa.</p>
+  </div>
+  <div class="card" style="margin-bottom:20px;background:var(--fur-soft);border-color:transparent">
+    <h3>Posicionamento</h3>
+    <p>O Windows já vem com o Microsoft Defender. O Guará nunca diz que o Windows está desprotegido, porque isso é falso e afasta quem entende do assunto. Ele diz o que faz diferente: código aberto, base de ameaças pública mantida por pesquisadores, foco nas ameaças que circulam no Brasil (trojans bancários, boletos falsos, “cracks”) e nenhum anúncio ou versão paga.</p>
+  </div>
+  <div class="grid g2" style="margin-bottom:20px">
+    <div class="card do"><h3>Fazemos</h3><ul>
+      <li>Dizer o que aconteceu, onde e o que fizemos</li>
+      <li>Mostrar o hash e o nome da ameaça para quem quiser conferir</li>
+      <li>Deixar a decisão final com a pessoa</li>
+      <li>Ser transparentes sobre o que o Guará ainda não detecta</li>
+    </ul></div>
+    <div class="card dont"><h3>Não fazemos</h3><ul>
+      <li>Pop-up de medo ou contagem regressiva</li>
+      <li>Prometer “100% de proteção”</li>
+      <li>Vender dados, mostrar anúncio ou instalar extra</li>
+      <li>Esconder a opção de desativar</li>
+    </ul></div>
+  </div>
+  <div class="grid g3" style="margin-bottom:8px">
+    <div class="card"><span class="example">Slogan principal</span><p class="quote">De olho no seu Windows, a noite toda.</p></div>
+    <div class="card"><span class="example">Para redes sociais</span><p class="quote">O guarda do cerrado agora cuida do seu PC.</p></div>
+    <div class="card"><span class="example">Para apoiadores</span><p class="quote">Cada pegada da comunidade mantém o Guará de pé.</p></div>
+  </div>
+
+  <h3 class="sub">Vocabulário da interface</h3>
+  <div class="card scroll" style="padding:8px 20px">
+    <table class="t">
+      <thead><tr><th>Na tela</th><th>Quer dizer</th><th>Regra</th></tr></thead>
+      <tbody>
+        <tr><td><b>Toca</b></td><td>Quarentena</td><td>Sempre com “(quarentena)” ao lado na primeira vez em cada tela.</td></tr>
+        <tr><td><b>Ronda</b></td><td>Verificação agendada</td><td>Usar só na tela de agendamento.</td></tr>
+        <tr><td><b>Faro</b></td><td>Verificação por hash</td><td>Só em texto de marketing e na tela Sobre. No botão, escreva “Verificar”.</td></tr>
+        <tr><td><b>Ameaça encontrada</b></td><td>Arquivo malicioso detectado</td><td>Nunca “infectado”, “perigo!!!” ou “seu PC está em risco”.</td></tr>
+        <tr><td><b>Pode ser engano</b></td><td>Detecção por comportamento, menos certa</td><td>Diferenciar de detecção por hash, que é confirmada.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">Reescrevendo mensagens</h3>
+  <div class="grid g2">
+    <div class="card"><p class="bad-txt">ALERTA! Vírus perigoso detectado! Seu computador está em risco!</p><p><b>Encontramos uma ameaça em Downloads e levamos para a toca. Nada foi apagado.</b></p></div>
+    <div class="card"><p class="bad-txt">Erro 0x80070005. Operação falhou.</p><p><b>Não consegui atualizar a base porque estou sem internet. Tento de novo em 10 minutos.</b></p></div>
+  </div>
+</div></section>
+
+<section id="bandeja"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Ícone na bandeja</span>
+    <h2>Três estados que se leem em 16 px</h2>
+    <p class="lead">O ícone perto do relógio é a peça da marca que a pessoa mais vê. Ele muda só com um selo no canto, para que o desenho do guará continue reconhecível.</p>
+  </div>
+  <div class="taskbar" role="img" aria-label="Barra de tarefas do Windows com os três estados do ícone">
+    <div class="tray">
+      <svg viewBox="0 0 100 100"><use href="#mark"/></svg>
+      <svg viewBox="0 0 100 100"><use href="#mark"/><circle cx="75" cy="75" r="22" fill="#FFFFFF"/><circle cx="75" cy="75" r="16" fill="#B3264A"/></svg>
+      <svg viewBox="0 0 100 100" style="--mf:#8C8F87;--md:#3A3C40;--me:#D2D4CD"><use href="#mark"/><circle cx="75" cy="75" r="22" fill="#FFFFFF"/><circle cx="75" cy="75" r="16" fill="#5E6159"/></svg>
+    </div>
+    <div class="clock">08:42<br>27/11/2026</div>
+  </div>
+  <div class="states">
+    <div class="state"><svg viewBox="0 0 100 100"><use href="#mark"/></svg><div><h3>Protegido</h3><p class="note">Estado normal. Nenhuma ação pendente. Arquivo: <span class="mono">bandeja-protegido.ico</span></p></div></div>
+    <div class="state"><svg viewBox="0 0 100 100"><use href="#mark"/><circle cx="75" cy="75" r="22" fill="#FFFFFF"/><circle cx="75" cy="75" r="16" fill="#B3264A"/></svg><div><h3>Alerta</h3><p class="note">Algo foi para a toca e a pessoa ainda não viu. O selo some quando ela abre o aviso. <span class="mono">bandeja-alerta.ico</span></p></div></div>
+    <div class="state"><svg viewBox="0 0 100 100" style="--mf:#8C8F87;--md:#3A3C40;--me:#D2D4CD"><use href="#mark"/><circle cx="75" cy="75" r="22" fill="#FFFFFF"/><circle cx="75" cy="75" r="16" fill="#5E6159"/><rect x="67" y="67" width="5" height="16" fill="#FFFFFF"/><rect x="78" y="67" width="5" height="16" fill="#FFFFFF"/></svg><div><h3>Pausado</h3><p class="note">A proteção foi desligada pela pessoa. Cinza, para lembrar sem assustar. <span class="mono">bandeja-pausado.ico</span></p></div></div>
+  </div>
+</div></section>
+
+<section id="avisos"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Notificações</span>
+    <h2>Pouco aviso, e só quando importa</h2>
+    <p class="lead">Cada notificação diz o que houve, o que o Guará já fez e o que a pessoa pode fazer. Atualização de base não gera pop-up: vai só para o histórico.</p>
+  </div>
+  <div class="grid g3">
+    <div class="toast">
+      <div class="app"><svg viewBox="0 0 100 100"><use href="#mark"/></svg>Guará Antivírus · agora</div>
+      <h4>Ameaça levada para a toca</h4>
+      <p>setup_crack.exe tentou se instalar escondido. Ele está isolado e nada foi apagado.</p>
+      <div class="acts"><span class="pri">Ver detalhes</span><span>Restaurar</span></div>
+      <span class="rule">mostrar sempre · som discreto</span>
+    </div>
+    <div class="toast">
+      <div class="app"><svg viewBox="0 0 100 100"><use href="#mark"/></svg>Guará Antivírus · 2 min</div>
+      <h4>Pode ser engano</h4>
+      <p>planilha_macro.xlsm está criando muitos arquivos rápido. Bloqueei por enquanto. Você reconhece esse arquivo?</p>
+      <div class="acts"><span class="pri">Manter bloqueado</span><span>É meu, liberar</span></div>
+      <span class="rule">mostrar sempre · sem som</span>
+    </div>
+    <div class="toast">
+      <div class="app"><svg viewBox="0 0 100 100"><use href="#mark"/></svg>Guará Antivírus · dia 1º</div>
+      <h4>63 pessoas mantêm o Guará este mês</h4>
+      <p>Ele continua grátis para você. Se puder ajudar com qualquer valor, isso paga os servidores da base.</p>
+      <div class="acts"><span class="pri">Quero apoiar</span><span>Agora não</span></div>
+      <span class="rule">no máximo 1 vez por mês · nunca junto de alerta · dá para desligar</span>
+    </div>
+  </div>
+</div></section>
+
+<section id="telas"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Telas</span>
+    <h2>Como a marca aparece no programa</h2>
+    <p class="lead">Tela inicial e último passo do instalador. Um estado grande e claro, números de apoio e o registro técnico para quem quiser ler.</p>
+  </div>
+  <div class="win" role="img" aria-label="Maquete da tela inicial do Guará" style="margin-bottom:28px">
+    <div class="win-bar"><svg class="mk" viewBox="0 0 100 100"><use href="#mark"/></svg><svg class="wd" viewBox="-2 -4 282 118"><use href="#word"/></svg><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="app-body">
+      <nav class="side"><span class="on">Início</span><span>Verificar</span><span>Toca (quarentena)</span><span>Histórico</span><span>Apoiar</span><span>Configurações</span></nav>
+      <div class="main">
+        <div class="status">
+          <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="var(--safe)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
+          <div><h3>Seu PC está protegido</h3><p style="color:var(--muted)">Última verificação: hoje, 08:42 · base atualizada há 12 min</p></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>148.392</b><span>arquivos verificados</span></div>
+          <div class="stat"><b>1</b><span>na toca</span></div>
+          <div class="stat"><b>v2026.11.27</b><span>versão da base</span></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button">Verificação rápida</button><button class="btn ghost" type="button">Verificação completa</button></div>
+        <div class="log"><span class="ok">[08:42:10] OK</span>     C:\Windows\System32\  — 9.812 arquivos limpos
+<span class="bad">[08:42:31] AMEAÇA</span> C:\Users\…\Downloads\setup_crack.exe
+                  sha256 4f2a…9c1d · Trojan.Win32.Agent · levado para a toca
+<span class="ok">[08:43:02] OK</span>     C:\Program Files\  — 38.201 arquivos limpos</div>
+      </div>
+    </div>
+  </div>
+  <div class="win inst" role="img" aria-label="Maquete do último passo do instalador">
+    <div class="inst-art"><svg viewBox="-6 -4 289 266"><use href="#lockup-v"/></svg></div>
+    <div class="inst-main">
+      <span class="example">Instalação · passo 3 de 3</span>
+      <h3 style="font-size:1.4rem">Tudo pronto</h3>
+      <p style="color:var(--muted)">O Guará vai começar a vigiar assim que você fechar esta janela.</p>
+      <div class="chk"><i class="on">✓</i><div>Iniciar junto com o Windows<small>Recomendado. Sem isso, a proteção só liga quando você abrir o programa.</small></div></div>
+      <div class="chk"><i class="on">✓</i><div>Fazer uma verificação rápida agora<small>Leva de 2 a 5 minutos.</small></div></div>
+      <div class="chk"><i></i><div>Enviar estatísticas anônimas de detecção<small>Desligado por padrão. Ajuda a melhorar a base, sem nome de arquivo nem dado pessoal.</small></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn" type="button">Concluir</button></div>
+    </div>
+  </div>
+  <p class="example" style="margin-top:12px">Dados das telas são exemplo</p>
+</div></section>
+
+<section id="apoie"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Apoie o projeto</span>
+    <h2>Grátis para todos, sustentado por quem pode</h2>
+    <p class="lead">O Guará nunca terá versão paga com proteção “premium”. A proteção é a mesma para todo mundo. O apoio paga a infraestrutura e o tempo de quem mantém a base, com prestação de contas pública todo mês.</p>
+  </div>
+  <div class="grid g4" style="margin-bottom:28px">
+    <div class="card tier"><h3>Pegada</h3><div class="price">R$ 5<small>/mês</small></div><p>Nome na lista de apoiadores do site.</p></div>
+    <div class="card tier feat"><h3>Faro</h3><div class="price">R$ 20<small>/mês</small></div><p>Nome dentro do programa (tela Sobre) e acesso antecipado às versões beta.</p></div>
+    <div class="card tier"><h3>Território</h3><div class="price">R$ 50<small>/mês</small></div><p>Tudo acima + canal direto com a equipe e voto no que priorizar.</p></div>
+    <div class="card tier"><h3>Empresas e ONGs</h3><div class="price">Sob conversa</div><p>Logo na página de patrocinadores e relatório mensal de ameaças vistas no Brasil.</p></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:28px">
+    <div class="card goal">
+      <span class="example">Meta mensal · valores de exemplo</span>
+      <h3>R$ 1.260 de R$ 3.000</h3>
+      <div class="bar" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="42% da meta"><i></i></div>
+      <p style="color:var(--muted)">42% · 63 apoiadores este mês</p>
+      <div class="pix"><code id="pixkey">sua-chave-pix@exemplo</code><button class="btn ghost" type="button" id="copypix">Copiar chave Pix</button></div>
+    </div>
+    <div class="card">
+      <span class="example">Para onde vai o dinheiro · exemplo</span>
+      <table class="costs">
+        <tr><td>Servidores de atualização da base de hashes</td><td>R$ 900</td></tr>
+        <tr><td>Certificado de assinatura de código (evita alerta do Windows SmartScreen)</td><td>R$ 250</td></tr>
+        <tr><td>Máquinas de análise e testes de falso positivo</td><td>R$ 600</td></tr>
+        <tr><td>Domínio, e-mail e site</td><td>R$ 50</td></tr>
+        <tr><td>Horas de manutenção da equipe</td><td>R$ 1.200</td></tr>
+      </table>
+    </div>
+  </div>
+  <h3 style="margin-bottom:16px">Sem dinheiro? Também dá para ajudar</h3>
+  <div class="grid g4">
+    <div class="card help"><span class="ic">#</span><h3>Enviar amostras</h3><p>Pesquisadores podem enviar hashes e amostras novas para a base.</p></div>
+    <div class="card help"><span class="ic">!</span><h3>Reportar falso positivo</h3><p>Um clique dentro do app. Cada correção protege milhares de pessoas.</p></div>
+    <div class="card help"><span class="ic">β</span><h3>Testar a beta</h3><p>Rodar a versão nova e contar o que quebrou.</p></div>
+    <div class="card help"><span class="ic">↗</span><h3>Divulgar e traduzir</h3><p>Compartilhar, gravar tutorial, traduzir o programa para outros idiomas.</p></div>
+  </div>
+  <p class="note" style="margin-top:20px">A página de apoio completa, pronta para colocar no site, está no kit em <span class="mono">06-Pagina-de-Apoio/apoie.html</span>.</p>
+</div></section>
+
+<section id="redes"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Redes sociais</span>
+    <h2>Posts, capas e bios</h2>
+    <p class="lead">Os modelos editáveis estão no kit em SVG, que abre no navegador, no Figma, no Inkscape ou no Canva. Aqui vão as prévias.</p>
+  </div>
+  <div class="posts" style="margin-bottom:28px">
+    <div class="post p1"><svg class="mk" viewBox="0 0 100 100"><use href="#mark"/></svg><div class="h">Antivírus grátis, aberto e brasileiro.</div><div class="row"><span class="s">Sem anúncio. Sem versão paga.</span><svg class="wd" viewBox="-2 -4 282 118"><use href="#word"/></svg></div></div>
+    <div class="post p2"><div class="h">Grátis para todos. Sustentado por quem pode.</div><div class="tiers"><span>Pegada · R$ 5</span><span>Faro · R$ 20</span><span>Território · R$ 50</span></div><div class="row"><span class="s">Pix na bio</span><svg class="wd" viewBox="-2 -4 282 118"><use href="#word"/></svg></div></div>
+    <div class="post p3"><svg class="mk" viewBox="0 0 100 100"><use href="#mark"/></svg><div class="h">48.210 hashes novos esta semana.</div><div class="row"><span class="s">Relatório semanal · exemplo</span><svg class="wd" viewBox="-2 -4 282 118"><use href="#word"/></svg></div></div>
+  </div>
+  <div class="grid g2">
+    <dl class="card bio">
+      <h3>Bios prontas</h3>
+      <dt>Instagram / TikTok · 150 caracteres</dt><dd>Antivírus grátis e de código aberto para Windows. Feito por pesquisadores brasileiros. Sem anúncio, sem versão paga. 🐺 Baixe e apoie ↓</dd>
+      <dt>X / Bluesky</dt><dd>Guará Antivírus: proteção grátis e aberta para Windows, com uma base de hashes gigante mantida pela comunidade.</dd>
+      <dt>GitHub · descrição do repositório</dt><dd>Free and open-source antivirus for Windows, built in Brazil. Antivírus livre para Windows.</dd>
+    </dl>
+    <div class="card">
+      <h3>Arquivos de redes no kit</h3>
+      <table class="t">
+        <tr><td class="mono">post-lancamento-1080.svg</td><td>1080 × 1080</td></tr>
+        <tr><td class="mono">post-apoie-1080.svg</td><td>1080 × 1080</td></tr>
+        <tr><td class="mono">capa-github-1280x640.svg</td><td>prévia do repositório</td></tr>
+        <tr><td class="mono">banner-1500x500.svg</td><td>X, LinkedIn, YouTube</td></tr>
+      </table>
+      <p class="note">Avatar de perfil: use <span class="mono">guara-icone-app-1024.png</span>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="lancamento"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Lançamento</span>
+    <h2>Do nome registrado ao primeiro mês no ar</h2>
+    <p class="lead">Ordem sugerida. Cada fase depende da anterior: não vale divulgar antes de o instalador estar assinado, porque o primeiro contato seria um alerta vermelho do Windows.</p>
+  </div>
+  <div class="phases">
+    <div class="phase"><div class="when">Semanas 1–4<b>Base legal</b></div><ul>
+      <li>Pesquisar e registrar “Guará” no INPI (classes 9 e 42: software e serviços de tecnologia)</li>
+      <li>Registrar domínio e os perfis @guaraantivirus nas redes</li>
+      <li>Confirmar a licença da base de hashes: ela permite redistribuir dentro de um programa gratuito?</li>
+      <li>Comprar o certificado de assinatura de código</li>
+    </ul></div>
+    <div class="phase"><div class="when">Semanas 5–8<b>Beta fechada</b></div><ul>
+      <li>50 a 200 testadores, foco em medir falso positivo</li>
+      <li>Abrir a página de apoio antes do lançamento, para quem já confia</li>
+      <li>Ler os requisitos atuais do Microsoft Virus Initiative, necessário para aparecer como antivírus na Segurança do Windows</li>
+    </ul></div>
+    <div class="phase"><div class="when">Dia do lançamento<b>Ir para o ar</b></div><ul>
+      <li>Post de lançamento, vídeo de 60 s mostrando a instalação e uma detecção real</li>
+      <li>Artigo técnico explicando a base de hashes e como as amostras são verificadas</li>
+      <li>Divulgar em comunidades técnicas brasileiras e na imprensa de tecnologia</li>
+    </ul></div>
+    <div class="phase"><div class="when">Todo mês<b>Rotina</b></div><ul>
+      <li>Relatório de transparência: quanto entrou, quanto saiu, para onde foi</li>
+      <li>“Ameaças do mês no Brasil”: conteúdo recorrente que só quem tem a base consegue fazer</li>
+      <li>Quando o programa estiver estável, enviar para um laboratório de teste independente</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="arquivos"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Arquivos</span>
+    <h2>O que tem no kit</h2>
+    <p class="lead">Pasta <span class="mono">Guara-Antivirus-Kit-de-Marca</span>, também em .zip para enviar. O arquivo <span class="mono">LEIA-ME.md</span> explica cada item para quem vai programar.</p>
+  </div>
+<div class="tree"><span class="d">Guara-Antivirus-Kit-de-Marca/</span>
+├─ LEIA-ME.md                    <span class="c">comece por aqui</span>
+├─ <span class="d">01-Manual/</span>                    <span class="c">este manual, para abrir offline</span>
+├─ <span class="d">02-Logos/</span>
+│  ├─ svg/                       <span class="c">símbolo, horizontal, vertical, mono, ícone do app</span>
+│  └─ png/                       <span class="c">64 a 1024 px, fundo transparente</span>
+├─ <span class="d">03-Icones/</span>
+│  ├─ guara.ico                  <span class="c">ícone do .exe e da barra de tarefas (16–256 px)</span>
+│  ├─ guara-app.ico              <span class="c">versão em quadrado arredondado</span>
+│  └─ bandeja/                   <span class="c">protegido, alerta, pausado (.ico, .svg, .png)</span>
+├─ <span class="d">04-Cores-e-Fontes/</span>            <span class="c">cores.css, cores.json, Guara.Cores.xaml, fontes.md</span>
+├─ <span class="d">05-Textos/</span>                    <span class="c">textos da interface e de divulgação</span>
+├─ <span class="d">06-Pagina-de-Apoio/</span>           <span class="c">apoie.html pronta para o site</span>
+└─ <span class="d">07-Redes-Sociais/</span>             <span class="c">posts, capa do GitHub e banner em SVG</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Guará Antivírus · manual da marca v1.0 · 27/11/2026 · preços, metas e números de tela são exemplos para discussão.</div></footer>
+
+<script>
+(function(){
+  var hex="0123456789abcdef",out="";
+  for(var l=0;l<60;l++){var s="";for(var i=0;i<160;i++){s+=hex[Math.floor(Math.random()*16)];if(i%64==63)s+="  "}out+=s+"\n"}
+  document.getElementById("rain").textContent=out;
+  var b=document.getElementById("copypix");
+  b.addEventListener("click",function(){
+    var t=document.getElementById("pixkey").textContent;
+    var done=function(){b.textContent="Chave copiada";setTimeout(function(){b.textContent="Copiar chave Pix"},1800)};
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("pixkey"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selecionado, use Ctrl+C"}
+    try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+  });
+})();
+</script>
+
+</html>

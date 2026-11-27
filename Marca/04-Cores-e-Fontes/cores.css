@@ -1,0 +1,65 @@
+/* Guará Antivírus · tokens de cor e tipografia · v1.0 (27/11/2026)
+   Uso: <link rel="stylesheet" href="cores.css"> e depois use var(--guara-...).
+   O tema escuro liga sozinho pelo sistema; force com <html data-theme="dark"> ou "light". */
+
+:root {
+  /* Marca */
+  --guara-pelagem: #D2652D;          /* destaque, botões, ícones */
+  --guara-pelagem-texto: #A84A1C;    /* texto pequeno em destaque (4,9:1 sobre o fundo) */
+  --guara-pelo-claro: #F7DFCD;       /* orelha interna, realces suaves */
+  --guara-crina: #1B1A1E;            /* texto principal */
+  --guara-noite: #14161C;            /* fundo escuro de marca */
+  --guara-cerrado: #EDEFE6;          /* fundo claro */
+
+  /* Interface (tema claro) */
+  --guara-fundo: #EDEFE6;
+  --guara-superficie: #FFFFFF;
+  --guara-texto: #1B1A1E;
+  --guara-texto-suave: #5E6159;
+  --guara-linha: #D6D9CD;
+  --guara-destaque: #D2652D;
+  --guara-destaque-texto: #A84A1C;
+  --guara-destaque-suave: #F7DFCD;
+
+  /* Estado: só para estado, nunca decoração */
+  --guara-seguro: #257A4C;
+  --guara-ameaca: #B3264A;
+  --guara-pausado: #8C8F87;
+
+  /* Tipografia */
+  --guara-fonte-titulo: "Unbounded", "Segoe UI Variable Display", "Arial Black", sans-serif;
+  --guara-fonte-texto: "Instrument Sans", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --guara-fonte-dados: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --guara-escala: 12px 14px 16px 20px 26px 36px 56px;
+  --guara-raio: 10px;
+  --guara-raio-cartao: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --guara-fundo: #121317;
+    --guara-superficie: #1B1C22;
+    --guara-texto: #E9EBE2;
+    --guara-texto-suave: #9DA096;
+    --guara-linha: #2A2C33;
+    --guara-destaque: #E87B3F;
+    --guara-destaque-texto: #E87B3F;
+    --guara-destaque-suave: #3B2418;
+    --guara-seguro: #4CC283;
+    --guara-ameaca: #E25A7A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --guara-fundo: #121317;
+  --guara-superficie: #1B1C22;
+  --guara-texto: #E9EBE2;
+  --guara-texto-suave: #9DA096;
+  --guara-linha: #2A2C33;
+  --guara-destaque: #E87B3F;
+  --guara-destaque-texto: #E87B3F;
+  --guara-destaque-suave: #3B2418;
+  --guara-seguro: #4CC283;
+  --guara-ameaca: #E25A7A;
+  color-scheme: dark;
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@800&amp;family=Instrument+Sans:wght@500&amp;family=JetBrains+Mono:wght@600&amp;display=swap');
+    .d{font-family:Unbounded,'Segoe UI Black','Arial Black',sans-serif;font-weight:800}
+    .b{font-family:'Instrument Sans','Segoe UI',Arial,sans-serif;font-weight:500}
+    .m{font-family:'JetBrains Mono',Consolas,monospace;font-weight:600}
+  </style>
+  <rect width="1080" height="1080" fill="#14161C"/>
+  <g class="m" font-size="22" fill="#EDEFE6" opacity=".06">
+    <text x="20" y="60">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855e3b0</text>
+    <text x="20" y="100">4f2a8b71c09d3e6f5a2b1c7d9e0f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9c1d</text>
+    <text x="20" y="140">9a7c2e41f0b38d5c6a9e1f2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d</text>
+    <text x="20" y="180">0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e</text>
+    <text x="20" y="220">b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</text>
+    <text x="20" y="260">7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f</text>
+  </g>
+  <g transform="translate(78 80) scale(2.5)">
+    <path d="M20 3 L42 36 L58 36 L80 3 L84 46 L64 70 L50 96 L36 70 L16 46 Z" fill="#D2652D"/>
+    <path d="M24 13 L37 36 L27 41 Z M76 13 L63 36 L73 41 Z" fill="#F7DFCD"/>
+    <path d="M32 55 L37 51 L42 55 L37 59 Z M58 55 L63 51 L68 55 L63 59 Z M37 71 L63 71 L50 96 Z" fill="#14161C"/>
+    <path d="M44 36 L50 46 L56 36 Z" fill="#14161C" fill-opacity=".45"/>
+  </g>
+  <text class="d" font-size="76" fill="#EDEFE6">
+    <tspan x="90" y="480">Antivírus</tspan>
+    <tspan x="90" y="575">grátis, aberto</tspan>
+    <tspan x="90" y="670" fill="#E87B3F">e brasileiro.</tspan>
+  </text>
+  <text class="b" x="90" y="780" font-size="34" fill="#EDEFE6" opacity=".78">Base de hashes gigante. Sem anúncio. Sem versão paga.</text>
+  <line x1="90" y1="880" x2="990" y2="880" stroke="#EDEFE6" stroke-opacity=".15" stroke-width="2"/>
+  <g transform="translate(90 922) scale(0.5)">
+    <g fill="none" stroke="#EDEFE6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="55" r="18.5"/><path d="M43.8 36.5 V86 A18.8 18.8 0 0 1 9 95.4"/><path d="M66.5 36.5 V60 A18.65 18.65 0 0 0 103.8 60 M103.8 36.5 V73.5"/><circle cx="145" cy="55" r="18.5"/><path d="M163.8 36.5 V73.5"/><path d="M186.5 36.5 V73.5 M186.5 58 C186.5 44 195 36.5 210.5 36.5"/><circle cx="252" cy="55" r="18.5"/><path d="M270.8 36.5 V73.5 M250 18 L263 5"/></g>
+  </g>
+  <text class="m" x="990" y="970" font-size="28" fill="#E87B3F" text-anchor="end">link na bio</text>
+</svg>

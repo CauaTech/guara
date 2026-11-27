@@ -9,8 +9,8 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0">
-            <TextBlock Text="Quarentena" Style="{StaticResource TextoTitulo}"/>
-            <TextBlock Text="Arquivos neutralizados — não podem ser executados enquanto estiverem aqui"
+            <TextBlock Text="Toca (quarentena)" Style="{StaticResource TextoTitulo}"/>
+            <TextBlock Text="Arquivos isolados — não conseguem rodar nem fazer nada enquanto estiverem aqui"
                        Style="{StaticResource TextoFraco}" Margin="0,4,0,18"/>
         </StackPanel>
 
@@ -27,21 +27,22 @@
                                                Style="{StaticResource TextoFraco}" FontSize="11" Margin="10,1,0,0"/>
                                 </StackPanel>
                                 <TextBlock Text="{Binding CaminhoOriginal}" Foreground="{StaticResource CorTexto}"
-                                           FontSize="12" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                                           FontFamily="{StaticResource FonteDados}"
+                                           FontSize="11.5" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <TextBlock x:Name="txtVazio" Text="Quarentena vazia — nenhum arquivo retido. 🎉"
+                <TextBlock x:Name="txtVazio" Text="A toca está vazia. Quando eu isolar algum arquivo, ele aparece aqui."
                            Style="{StaticResource TextoFraco}" HorizontalAlignment="Center"
                            VerticalAlignment="Center" Visibility="Collapsed"/>
             </Grid>
         </Border>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button Content="↩  Restaurar selecionado" Style="{StaticResource BotaoFantasma}"
+            <Button Content="↩  Restaurar arquivo" Style="{StaticResource BotaoFantasma}"
                     Click="Restaurar_Click"/>
-            <Button Content="🗑  Excluir definitivamente" Style="{StaticResource BotaoPerigo}"
+            <Button Content="Apagar de vez" Style="{StaticResource BotaoPerigo}"
                     Margin="10,0,0,0" Click="Excluir_Click"/>
         </StackPanel>
     </Grid>
