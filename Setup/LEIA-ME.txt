@@ -9,6 +9,10 @@ novo de tipo arriscado (programa, script, instalador, compactado) é verificado
 assim que o download termina. Ameaça encontrada vai para a "toca" (quarentena),
 isolada — nada é apagado sem você decidir.
 
+O que ele NÃO é: não substitui o Microsoft Defender (trabalha junto, como uma
+camada a mais) e não detecta tudo — reconhece o que já é conhecido. Contra uma
+praga nova em folha, ele não vai acusar nada.
+
 Como instalar
 -------------
 1. Clique duas vezes em  instalar.bat
@@ -21,10 +25,19 @@ Como instalar
 3. Pronto. O Guará abre sozinho e passa a iniciar junto com o Windows,
    quietinho na bandeja (perto do relógio).
 
-Primeiro passo depois de instalar
----------------------------------
-Abra a aba "Base de ameaças" e importe a lista de hashes recebida junto com
-este instalador. Sem a base, o Guará não tem com o que comparar.
+Não precisa baixar base de ameaças
+----------------------------------
+O Guará consulta a base pela internet, então o que entra nela vale na hora.
+Não há nada para importar.
+
+A consulta não revela quais arquivos você tem: em vez de perguntar "você
+conhece o hash abc123...?", o programa manda só os quatro primeiros dígitos,
+recebe de volta todos os hashes da base que começam assim e faz a comparação
+final dentro do seu computador.
+
+Sem internet ele NÃO diz que o arquivo está limpo — avisa que não conseguiu
+verificar. Dizer "tudo certo" sobre algo que não foi consultado seria pior
+do que não verificar.
 
 No dia a dia
 ------------

@@ -11,3 +11,6 @@ obj/
 Guara.Servidor/
 Deploy/
 Guara.Completo.slnx
+
+# Pacote gerado por Setup/empacotar.ps1 — vai para os releases, não para o git
+Release/
