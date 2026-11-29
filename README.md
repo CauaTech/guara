@@ -1,80 +1,88 @@
-# Guará 🐺
+<div align="center">
 
-Antivírus gratuito e de código aberto para Windows, escrito em C# (.NET 10).
+# Guará 🦊
 
-Projeto criado por estudantes de segurança da informação. O Guará calcula MD5,
-SHA-1 e SHA-256 de cada arquivo numa única leitura de disco e consulta uma base
-pública de ameaças conhecidas. Tem interface gráfica (WPF) e linha de comando.
+**Antivírus gratuito e de código aberto para Windows.**
+Sem anúncio, sem venda de dados, sem versão paga.
 
-**O que ele não é:** não substitui o Microsoft Defender — trabalha junto, como
-uma camada a mais. E não detecta tudo: reconhece o que já é conhecido, então
-contra uma praga nova em folha ele não vai acusar nada. É um projeto jovem; o
-código está aberto justamente para você conferir antes de confiar.
+[![Licença MIT](https://img.shields.io/badge/licença-MIT-D2652D)](LICENSE)
+[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/)
+[![Windows](https://img.shields.io/badge/Windows-10%20e%2011-0078D4)](#baixar)
+[![Versão](https://img.shields.io/github/v/release/CauaTech/guara?include_prereleases&label=versão&color=D2652D)](https://github.com/CauaTech/guara/releases)
 
-## A base fica no servidor, não no seu disco
+[**Baixar**](https://github.com/CauaTech/guara/releases/latest) ·
+[Site](https://guara.thecorp.com.br) ·
+[Conferir um arquivo](https://guara.thecorp.com.br/base)
 
-O programa consulta a base pela internet, então o que entra lá vale na hora,
-sem ninguém baixar pacote nenhum.
+![Tela inicial do Guará](docs/imagens/tela-inicio.png)
 
-**A consulta não revela quais arquivos você tem.** Em vez de perguntar "você
-conhece o hash `275a021b…`?", o Guará manda só os quatro primeiros dígitos
-(`275a`), recebe de volta todos os hashes da base que começam assim e faz a
-comparação final no seu computador. O servidor vê apenas um prefixo que
-corresponde a um em cada 65.536 arquivos possíveis, e não tem como saber se
-houve correspondência. É a mesma ideia que o [Have I Been Pwned](https://haveibeenpwned.com/Passwords)
-usa para conferir senhas vazadas — e você pode auditar isso em
-[`ConsultaOnline.cs`](Guara.Core/ConsultaOnline.cs).
+</div>
 
-Sem internet o Guará **não** diz que o arquivo está limpo: avisa que não
-conseguiu verificar. Afirmar que está tudo bem sobre um arquivo nunca
-consultado seria pior do que não verificar.
+## O que ele faz
 
-O código do servidor que hospeda a base não faz parte deste repositório.
+- **Vigia a pasta Downloads.** Todo programa, script, instalador ou compactado que chega é verificado assim que o download termina. Se preferir, ele pergunta antes.
+- **Isola em vez de apagar.** Ameaça encontrada vai para a *toca*, onde não consegue rodar. Restaurar ou excluir de vez é decisão sua.
+- **Verifica rápido.** Cerca de 30 segundos para 9 mil arquivos nas pastas de risco, ou o computador inteiro quando quiser.
+- **Não pede nada em troca.** Sem conta, sem telemetria, sem "versão pro".
 
-## Interface gráfica
+## O que ele **não** faz
 
-Abra o `Guara.Gui` — quatro telas: **Início** (status da proteção e conexão com
-a base), **Verificar** (com progresso e cancelamento), **Toca** (quarentena) e
-**Apoiar**.
+Antivírus costuma prometer demais. Os limites, antes de você instalar:
 
-Três formas de verificar, na tela Início:
+- **Não substitui o Microsoft Defender.** Trabalha junto, como camada a mais. Não desligue o Defender por causa dele.
+- **Não detecta tudo.** Reconhece ameaças já conhecidas. Contra uma praga nova em folha, não vai acusar nada — e nenhum antivírus vai.
+- **Não vigia o sistema inteiro em tempo real.** Hoje cuida da pasta Downloads; o resto é verificação sob demanda.
+- **É um projeto jovem**, feito por estudantes de segurança. O código está aberto justamente para você conferir antes de confiar.
 
-| | O que olha | Quanto leva |
+## Baixar
+
+Pegue o `Guara-Antivirus.zip` na [página de releases](https://github.com/CauaTech/guara/releases/latest), extraia e clique duas vezes em `instalar.bat`. Não precisa de administrador.
+
+O Windows vai mostrar um **aviso azul do SmartScreen** — isso acontece porque o programa ainda não tem certificado de assinatura digital, que é caro e o projeto ainda não comprou. Clique em "Mais informações" → "Executar assim mesmo". Se preferir não confiar na palavra de ninguém, confira o SHA-256 publicado no release ou [compile você mesmo](#compilar).
+
+## A base não fica no seu disco
+
+O Guará consulta a base de ameaças pela internet, então não há nada para baixar e o que entra nela vale na hora.
+
+**E a consulta não revela quais arquivos você tem.** Em vez de perguntar *"você conhece o hash `275a021b…`?"*, o programa manda só os quatro primeiros dígitos:
+
+```
+    você tem:  275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f
+    envia:     275a
+    recebe:    todos os hashes da base que começam com 275a
+    compara:   no seu computador, sem contar o resultado a ninguém
+```
+
+O servidor vê apenas um prefixo que corresponde a **um em cada 65.536** arquivos possíveis, e não tem como saber se houve correspondência — nem se você consultou um arquivo de verdade. É a mesma técnica que o [Have I Been Pwned](https://haveibeenpwned.com/Passwords) usa para conferir senhas vazadas.
+
+Isso é verificável: abra o painel de rede do navegador em [guara.thecorp.com.br/base](https://guara.thecorp.com.br/base), ou leia [`ConsultaOnline.cs`](Guara.Core/ConsultaOnline.cs) — são 150 linhas.
+
+**Sem internet, o Guará não diz que o arquivo está limpo.** Avisa que não conseguiu verificar. Afirmar que está tudo bem sobre algo nunca consultado seria pior do que não proteger.
+
+## Em uso
+
+![Verificação em andamento, com uma detecção](docs/imagens/tela-verificar.png)
+
+Três formas de verificar, na tela inicial:
+
+| | Onde olha | Quanto leva |
 |---|---|---|
 | **Verificação rápida** (ou clique no anel) | Downloads, Área de Trabalho, Documentos, Temp e Inicializar | ~30 s para 9 mil arquivos |
 | **Verificar o computador** | todos os discos fixos | horas, dá para cancelar |
 | **Escolher pasta…** | o que você apontar | depende |
 
-A rápida cobre os lugares onde arquivo baixado e anexo de e-mail realmente
-param, que é onde está a maior parte do risco.
+A rápida cobre os lugares onde arquivo baixado e anexo de e-mail realmente param, que é onde está a maior parte do risco.
 
-Quando a base não responde no meio de uma verificação, o Guará **não** conta
-aqueles arquivos como limpos: o relatório separa quantos ficaram sem consulta e
-diz que o resultado está incompleto.
+Se a base ficar fora do ar no meio de uma verificação, o relatório **separa** quantos arquivos ficaram sem consulta e diz que o resultado está incompleto, em vez de anunciar "tudo limpo".
 
-### Proteção de Downloads
-
-O Guará vigia a pasta Downloads: quando chega um arquivo de tipo arriscado
-(executável, script, instalador, imagem de disco ou arquivo compactado), ele é
-verificado contra a base assim que o download termina. Ameaça encontrada vai
-direto para a toca (quarentena) e uma notificação avisa no canto da tela.
-
-- Liga/desliga no card "Proteção de Downloads" da tela Início ou no menu da
-  bandeja. Há também o modo **perguntar antes**, em que o Guará pergunta em uma
-  notificação se deve verificar cada arquivo que chegar.
-- Com a vigilância ligada, fechar a janela esconde o Guará na **bandeja** (perto
-  do relógio) em vez de encerrar — os ícones mudam de estado: protegido, alerta
-  (item novo na toca) e pausado. Para encerrar de verdade: menu da bandeja →
-  "Sair do Guará".
-- Arquivo restaurado da toca não é verificado de novo na chegada (senão voltaria
-  para a toca).
+Fechar a janela não encerra o programa: ele continua na bandeja, perto do relógio, vigiando. Para sair de verdade, use o menu da bandeja.
 
 ## Linha de comando
 
-```
+```bash
 guara scan <caminho> [--quarentena] [--limite-mb N]
-    Escaneia um arquivo ou pasta (recursivo).
-    --quarentena   neutraliza automaticamente o que for detectado
+    Verifica um arquivo ou pasta (recursivo).
+    --quarentena   isola automaticamente o que for detectado
     --limite-mb N  pula arquivos maiores que N MB (padrão 512; 0 = sem limite)
 
 guara quarentena listar
@@ -82,151 +90,68 @@ guara quarentena restaurar <id> [novo-destino]
 guara quarentena excluir <id>
 ```
 
-Códigos de saída: `0` = limpo, `1` = ameaças encontradas, `2` = não deu para
-verificar (sem base para comparar) ou erro de uso.
+Códigos de saída: `0` limpo · `1` ameaças encontradas · `2` não deu para verificar ou erro de uso.
 
-Os comandos `guara db …` são ferramenta de quem **publica** a base, não de quem
-usa o antivírus — estão descritos na seção dos pacotes, mais abaixo.
+## Testar se está funcionando
 
-## Base online: ninguém precisa baixar nada
+Use o [arquivo EICAR](https://www.eicar.org/download-anti-malware-testfile/) — é o padrão da indústria para testar antivírus e é inofensivo. Largue na pasta Downloads com o Guará aberto: ele deve acusar em segundos e levar para a toca.
 
-Por padrão o Guará consulta a base pela internet, então o que for aprovado no
-servidor passa a valer na hora, sem o usuário baixar pacote nenhum.
-
-A consulta **não entrega quais arquivos existem no computador**. Em vez de
-perguntar "você conhece o hash `275a021b…`?", o programa manda só os quatro
-primeiros dígitos (`275a`), recebe todos os hashes da base que começam assim e
-faz a comparação final localmente. O servidor vê apenas o prefixo — que
-corresponde a um em cada 65.536 arquivos possíveis — e não tem como saber se
-houve correspondência, nem se o prefixo veio de um arquivo real. É a mesma
-ideia que o Have I Been Pwned usa para conferir senhas vazadas.
-
-Não existe base instalada: o aplicativo é inteiramente online. Sem conexão ele
-**não** diz que o arquivo está limpo — avisa que não conseguiu verificar, tanto
-na tela inicial quanto na notificação de download. Mentir sobre isso seria pior
-do que não proteger.
-
-Liga e desliga em **Início → Consultar a base pela internet**. O endereço do
-servidor fica em `%LOCALAPPDATA%\Guará\config.json`, e a linha de comando usa o
-mesmo arquivo (ou a variável `GUARA_SERVIDOR`).
-
-## Pacotes de base (.gbase) — para quem publica
-
-Esta parte é a ferramenta de bastidor de quem mantém o projeto: transformar
-amostras e listas enormes no pacote que vai para o servidor. Quem usa o
-antivírus não precisa de nada disso.
-
-Listas de hashes em texto são pesadas: um MD5 ocupa 33 bytes em texto e passa de
-120 bytes quando carregado num dicionário — 70 milhões de hashes pediriam mais de
-8 GB de RAM. O pacote `.gbase` resolve isso: cada MD5 ocupa 16 bytes em disco, os
-blocos ficam ordenados e a consulta é busca binária no arquivo mapeado em memória,
-sem carregar a base no processo. É o formato que o servidor importa e republica.
-
-```
-guara db compilar <saida.gbase> <rótulo> <listas...>
-    Junta listas (.txt/.csv/.md5/.zip ou pastas), ordena, remove repetidos
-    e grava o pacote. Aguenta entradas maiores que a memória.
-
-guara db indexar <pasta-de-amostras> <saida.gbase> <rótulo> [--paralelo N]
-    Varre uma pasta de amostras de malware (torrents do VirusShare, por
-    exemplo) e gera o pacote com MD5, SHA-1 e SHA-256 de cada arquivo.
-
-guara db instalar <pacote.gbase>
-    Confere o pacote e o deixa em %LOCALAPPDATA%\Guará\Base.
-```
-
-O pacote pronto é então carregado no servidor da base, e a partir daí todo
-mundo já enxerga as assinaturas novas, sem baixar nada.
-
-### Indexando amostras com segurança
-
-A pasta de amostras contém malware real. Antes de rodar `db indexar`:
-
-- Trabalhe numa máquina isolada ou numa VM, e nunca execute nada de lá.
-- Exclua a pasta da verificação em tempo real do antivírus do sistema — senão
-  ele apaga as amostras enquanto o Guará as lê (o relatório conta esses erros).
-- Não deixe nenhum arquivo legítimo na pasta: o hash dele entraria na base e
-  viraria falso positivo para todos os usuários.
-
-O indexador já pula arquivos vazios por conta própria, porque indexar o hash de
-um arquivo de 0 byte marcaria como ameaça todo arquivo vazio do computador de
-quem usa o Guará.
-
-Medido com 20 milhões de hashes (4 listas, 648 MB de texto):
-
-| | texto em dicionário | pacote .gbase |
-|---|---|---|
-| Tamanho | 648 MB | 262 MB |
-| RAM na consulta | ~2 GB | 1,5 MB |
-| Consultas por segundo | — | ~307 mil |
-| Compilação | — | 17 s |
-
-O rótulo é o nome reportado na detecção (ex.: `VirusShare`): guardar o nome de
-cada ameaça individualmente custaria mais espaço que os próprios hashes.
-
-## Formato da base de hashes
-
-Um hash por linha (MD5, SHA-1 ou SHA-256 — identificado pelo comprimento),
-opcionalmente seguido do nome da ameaça. Linhas com `#` são comentário:
-
-```
-# exemplo
-44d88612fea8a8f36de82e1278abb02f,Eicar.Test
-275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f,Eicar.Test
-```
-
-A base fica em `%LOCALAPPDATA%\Guara\Base`; a quarentena em
-`%LOCALAPPDATA%\Guara\Quarentena` (arquivos neutralizados por XOR, não executáveis).
+**Nunca use uma ameaça real para testar.**
 
 ## Compilar
 
-```
+Precisa do [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+```bash
+git clone https://github.com/CauaTech/guara.git
+cd guara
 dotnet build Guara.slnx
-dotnet run --project Guara.Gui          # interface gráfica
+
+dotnet run --project Guara.Gui              # interface gráfica
 dotnet run --project Guara.Cli -- scan C:\pasta
 ```
 
-## Testar rápido
+Para gerar o instalador completo: `powershell -File Setup\empacotar.ps1`.
 
-Use o [arquivo EICAR](https://www.eicar.org/download-anti-malware-testfile/) —
-é o padrão da indústria para testar antivírus e é totalmente inofensivo. Ele já
-está na base, então:
+## Como está organizado
 
-1. Crie o arquivo EICAR numa pasta qualquer
-2. `guara scan <pasta>` — ou largue o arquivo em Downloads com o programa aberto
+- **`Guara.Core`** — toda a lógica, compartilhada pela interface e pela linha de comando:
+  - [`CalculadoraDeHash`](Guara.Core/CalculadoraDeHash.cs) — MD5, SHA-1 e SHA-256 numa única leitura de disco (o gargalo é o disco, não a CPU)
+  - [`ConsultaOnline`](Guara.Core/ConsultaOnline.cs) — consulta por prefixo, com cache
+  - [`Scanner`](Guara.Core/Scanner.cs) — varredura recursiva, cancelável, que sobrevive a pastas sem permissão
+  - [`Quarentena`](Guara.Core/Quarentena.cs) — isolamento reversível por XOR, com metadados em JSON
+  - [`BaseBinaria`](Guara.Core/BaseBinaria.cs) e [`ConstrutorDePacote`](Guara.Core/ConstrutorDePacote.cs) — o formato `.gbase`, que guarda 16 bytes por MD5 e consulta por busca binária em arquivo mapeado em memória
+- **`Guara.Gui`** — interface WPF, tema escuro, design system em `App.xaml`
+- **`Guara.Cli`** — linha de comando
+- **`Marca/`** — manual da marca, logos, paleta e fontes
+- **`docs/`** — [como a base é montada e publicada](docs/base-de-dados.md), para quem mantém o projeto
 
-O Guará deve acusar e levar para a toca. Nunca use uma ameaça real para testar.
+O servidor que hospeda a base é um projeto à parte e não está aqui. A fronteira entre os dois é pequena e auditável: o programa faz um `GET` de um prefixo de quatro dígitos e compara o resultado localmente.
 
-## Arquitetura
+## Contribuir
 
-- **Guara.Core** — biblioteca com toda a lógica, compartilhada por GUI e CLI:
-  - `CalculadoraDeHash` — MD5/SHA-1/SHA-256 em uma passada
-  - `BaseDeAssinaturas` — listas em texto (dicionário) e pacotes `.gbase`
-  - `ConsultaOnline` — consulta a base do servidor por prefixo, sem revelar o arquivo
-  - `ConstrutorDePacote` — monta o pacote com ordenação externa (aguenta mais que a RAM)
-  - `CompiladorDeBase` — listas de hashes em texto → pacote
-  - `IndexadorDeAmostras` — pasta de amostras → pacote (hashes em paralelo)
-  - `BaseBinaria` — consulta ao pacote por busca binária em arquivo mapeado
-  - `Scanner` — varredura recursiva com cancelamento, resistente a pastas inacessíveis
-  - `Quarentena` — neutralização reversível (XOR) com metadados em JSON
-- **Guara.Gui** — interface gráfica WPF (tema escuro, design system em `App.xaml`)
-- **Guara.Cli** — interface de linha de comando
-
-O servidor que hospeda a base é um projeto separado e não está aqui. A
-fronteira entre os dois é pequena e auditável: o programa só faz um `GET` de
-um prefixo de quatro dígitos e compara o resultado localmente.
+- **Encontrou um falso positivo?** Abra uma issue com o hash do arquivo. Cada correção dessas protege todo mundo.
+- **Achou uma ameaça nova?** Mande o hash em [guara.thecorp.com.br/base](https://guara.thecorp.com.br/base) — tudo passa por revisão antes de entrar na base.
+- **Quer mexer no código?** Issues e pull requests são bem-vindos. O código e os comentários são em português, de propósito.
 
 ## Roadmap
 
-- [x] Fase 1 — scanner por assinatura + quarentena (MVP)
-- [x] Interface gráfica (WPF)
+- [x] Scanner por assinatura e quarentena
+- [x] Interface gráfica
 - [x] Base consultada online, com privacidade por prefixo
-- [x] Proteção de Downloads (automática ou "perguntar antes", bandeja e notificações)
-- [ ] Fase 2 — regras YARA e heurística de PE (entropia, seções suspeitas)
+- [x] Proteção da pasta Downloads, com bandeja e notificações
+- [ ] Regras YARA e heurística de PE (entropia, seções suspeitas)
 - [ ] Monitoramento de pendrives
 - [ ] Instalador assinado digitalmente
 - [ ] Modo offline opcional, com base baixada
 
 ## Licença
 
-MIT — veja [LICENSE](LICENSE).
+[MIT](LICENSE) — use, modifique e distribua à vontade.
+
+---
+
+<div align="center">
+<sub>Feito no Brasil. O guará-vermelho é o maior canídeo da América do Sul,<br>
+e também um bicho tímido que só aparece quando precisa.</sub>
+</div>
