@@ -1,0 +1,47 @@
+GUARÁ ANTIVÍRUS — instalação
+============================
+
+O que é
+-------
+O Guará é um antivírus gratuito e de código aberto. Ele verifica arquivos
+contra uma base de ameaças conhecidas e vigia a pasta Downloads: todo arquivo
+novo de tipo arriscado (programa, script, instalador, compactado) é verificado
+assim que o download termina. Ameaça encontrada vai para a "toca" (quarentena),
+isolada — nada é apagado sem você decidir.
+
+Como instalar
+-------------
+1. Clique duas vezes em  instalar.bat
+2. Se o Windows mostrar um aviso azul do SmartScreen, clique em
+   "Mais informações" e depois "Executar assim mesmo".
+   O aviso aparece porque o programa ainda não tem certificado de assinatura
+   digital — um documento caro que o projeto ainda não comprou. Se quiser
+   conferir antes de confiar, compile você mesmo a partir do código:
+   o repositório é público.
+3. Pronto. O Guará abre sozinho e passa a iniciar junto com o Windows,
+   quietinho na bandeja (perto do relógio).
+
+Primeiro passo depois de instalar
+---------------------------------
+Abra a aba "Base de ameaças" e importe a lista de hashes recebida junto com
+este instalador. Sem a base, o Guará não tem com o que comparar.
+
+No dia a dia
+------------
+- Fechar a janela NÃO desliga o Guará: ele continua na bandeja, vigiando.
+  Para desligar de verdade: clique com o botão direito no ícone da bandeja
+  e escolha "Sair do Guará".
+- Quando uma ameaça for isolada, uma notificação aparece no canto da tela
+  e o ícone da bandeja muda. Você decide: restaurar ou apagar, na aba "Toca".
+- Na tela Início dá para desligar a vigilância de Downloads ou mudar para o
+  modo "perguntar antes de verificar".
+- No terminal, o comando "guara" também funciona (guara scan C:\pasta).
+  Abra um terminal NOVO depois da instalação para o comando existir.
+
+Desinstalar
+-----------
+Clique duas vezes em  desinstalar.bat  (o Microsoft Defender volta a cuidar
+do PC automaticamente).
+
+Dúvidas, problemas ou um arquivo que o Guará acusou por engano:
+abra uma issue no repositório do projeto.

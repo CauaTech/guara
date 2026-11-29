@@ -1,7 +1,6 @@
 ﻿<Application x:Class="Guara.Gui.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             StartupUri="MainWindow.xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -58,6 +57,7 @@
             <Geometry x:Key="IconeLupa">M15.6,10.3 A5.3,5.3 0 1 1 5,10.3 A5.3,5.3 0 1 1 15.6,10.3 M14.2,14.2 L20,20</Geometry>
             <Geometry x:Key="IconeEscudo">M12,3 L19.5,5.8 V11 C19.5,16 16.4,19.6 12,21 C7.6,19.6 4.5,16 4.5,11 V5.8 Z</Geometry>
             <Geometry x:Key="IconeBase">M5,6.2 C5,4.6 19,4.6 19,6.2 V17.8 C19,19.4 5,19.4 5,17.8 Z M5,6.2 C5,7.8 19,7.8 19,6.2 M5,12 C5,13.6 19,13.6 19,12</Geometry>
+            <Geometry x:Key="IconeCoracao">M12,20 C12,20 4,14.6 4,9.3 C4,6.4 6.2,4.6 8.5,4.6 C10.2,4.6 11.4,5.6 12,6.6 C12.6,5.6 13.8,4.6 15.5,4.6 C17.8,4.6 20,6.4 20,9.3 C20,14.6 12,20 12,20 Z</Geometry>
 
             <!-- ===== Tipografia ===== -->
             <Style x:Key="TextoTitulo" TargetType="TextBlock">
@@ -124,6 +124,30 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+            <!-- Botão que não desenha nada: o próprio conteúdo é a aparência.
+                 Usado no anel da tela inicial. -->
+            <Style x:Key="BotaoSemMoldura" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter x:Name="conteudo"/>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="conteudo" Property="Opacity" Value="0.88"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="conteudo" Property="Opacity" Value="0.7"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <Style x:Key="BotaoPrimario" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
                 <Setter Property="Background" Value="{StaticResource GradienteAcento}"/>
                 <Setter Property="Foreground" Value="{StaticResource CorTextoSobreAcento}"/>

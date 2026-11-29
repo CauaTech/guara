@@ -1,17 +1,64 @@
 ﻿<UserControl x:Class="Guara.Gui.Telas.TelaInicio"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Caixa de seleção com a cara do tema escuro -->
+        <Style x:Key="Caixinha" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource CorTexto}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <Border x:Name="caixa" Width="16" Height="16" CornerRadius="4"
+                                    BorderBrush="{StaticResource CorBorda}" BorderThickness="1.5"
+                                    Background="Transparent" VerticalAlignment="Center">
+                                <Path x:Name="marca" Data="M3,8 L7,12 L13,4"
+                                      Stroke="{StaticResource CorTextoSobreAcento}" StrokeThickness="2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" Stretch="Uniform" Margin="2.5"
+                                      Visibility="Collapsed"/>
+                            </Border>
+                            <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="caixa" Property="Background" Value="{StaticResource CorAcento}"/>
+                                <Setter TargetName="caixa" Property="BorderBrush" Value="{StaticResource CorAcento}"/>
+                                <Setter TargetName="marca" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="caixa" Property="BorderBrush" Value="{StaticResource CorAcento}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- ===== Herói central ===== -->
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-            <Grid Width="190" Height="190" HorizontalAlignment="Center">
-                <!-- Anel com brilho pulsante -->
+            <!-- O anel é o botão principal: clicar nele faz a verificação rápida.
+                 É um Button de verdade (e não um Grid com evento de mouse) para
+                 não disparar com o clique que apenas traz a janela para a frente,
+                 e para funcionar pelo teclado. -->
+            <Button Style="{StaticResource BotaoSemMoldura}" HorizontalAlignment="Center"
+                    ToolTip="Clique para fazer uma verificação rápida"
+                    AutomationProperties.Name="Verificação rápida"
+                    Click="Anel_Click">
+            <Grid Width="190" Height="190" Background="Transparent">
                 <Ellipse x:Name="anelStatus" StrokeThickness="7"
                          Stroke="{StaticResource GradienteAnelAtencao}">
                     <Ellipse.Effect>
@@ -35,6 +82,7 @@
                        HorizontalAlignment="Center" VerticalAlignment="Center"
                        RenderOptions.BitmapScalingMode="HighQuality"/>
             </Grid>
+            </Button>
 
             <TextBlock x:Name="txtStatus" Text="Seu PC está protegido"
                        Style="{StaticResource TextoTitulo}" FontSize="21"
@@ -45,14 +93,47 @@
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,26,0,0">
                 <Button Content="Verificação rápida" Style="{StaticResource BotaoPrimario}"
-                        FontSize="14" Click="EscanearDownloads_Click"/>
-                <Button Content="Verificar outra pasta…" Style="{StaticResource BotaoFantasma}"
+                        FontSize="14" Click="VerificacaoRapida_Click"/>
+                <Button Content="Verificar o computador" Style="{StaticResource BotaoFantasma}"
+                        Margin="12,0,0,0" VerticalAlignment="Center" Click="VerificarComputador_Click"/>
+                <Button Content="Escolher pasta…" Style="{StaticResource BotaoFantasma}"
                         Margin="12,0,0,0" VerticalAlignment="Center" Click="EscolherPasta_Click"/>
             </StackPanel>
+            <TextBlock x:Name="txtDicaVarredura" Style="{StaticResource TextoFraco}" FontSize="11.5"
+                       HorizontalAlignment="Center" Margin="0,10,0,0"
+                       Text="A rápida olha Downloads, Área de Trabalho, Documentos e Temp."/>
         </StackPanel>
 
+        <!-- ===== Proteção de Downloads ===== -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="20,15" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                    <TextBlock Text="Proteção de Downloads" Style="{StaticResource TextoNormal}"
+                               FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtMonitorDetalhe" Style="{StaticResource TextoFraco}"
+                               TextWrapping="Wrap" Margin="0,4,0,0"
+                               Text="Verifico cada arquivo novo que chegar na pasta Downloads."/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <CheckBox x:Name="chkMonitorar" Content="Vigiar a pasta Downloads"
+                              Style="{StaticResource Caixinha}"
+                              Checked="Monitor_Mudou" Unchecked="Monitor_Mudou"/>
+                    <CheckBox x:Name="chkPerguntar" Content="Perguntar antes de verificar"
+                              Style="{StaticResource Caixinha}" Margin="0,9,0,0"
+                              Checked="Monitor_Mudou" Unchecked="Monitor_Mudou"/>
+                    <CheckBox x:Name="chkOnline" Content="Consultar a base pela internet"
+                              Style="{StaticResource Caixinha}" Margin="0,9,0,0"
+                              Checked="Monitor_Mudou" Unchecked="Monitor_Mudou"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
         <!-- ===== Cartões de números ===== -->
-        <UniformGrid Grid.Row="1" Columns="3" Margin="0,10,0,0">
+        <UniformGrid Grid.Row="2" Columns="3" Margin="0,10,0,0">
             <Border Style="{StaticResource Card}" Margin="0,0,8,0" Padding="18,16">
                 <StackPanel>
                     <TextBlock Text="Ameaças conhecidas" Style="{StaticResource TextoFraco}"/>

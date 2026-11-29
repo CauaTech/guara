@@ -14,16 +14,49 @@ public sealed record Assinatura(string Algoritmo, string Hash, string NomeAmeaca
 ///   hash;NomeDaAmeaca
 ///   hash NomeDaAmeaca
 /// </summary>
-public sealed class BaseDeAssinaturas
+public sealed class BaseDeAssinaturas : IDisposable
 {
     private readonly Dictionary<string, string> _md5 = new();
     private readonly Dictionary<string, string> _sha1 = new();
     private readonly Dictionary<string, string> _sha256 = new();
 
-    public int TotalMd5 => _md5.Count;
-    public int TotalSha1 => _sha1.Count;
-    public int TotalSha256 => _sha256.Count;
-    public int Total => _md5.Count + _sha1.Count + _sha256.Count;
+    /// <summary>
+    /// Pacotes .gbase abertos. São consultados por busca binária no arquivo
+    /// mapeado em memória, então milhões de hashes não ocupam RAM do processo.
+    /// </summary>
+    private readonly List<BaseBinaria> _pacotes = [];
+
+    public long TotalMd5 => _md5.Count + _pacotes.Sum(p => (long)p.TotalMd5);
+    public long TotalSha1 => _sha1.Count + _pacotes.Sum(p => (long)p.TotalSha1);
+    public long TotalSha256 => _sha256.Count + _pacotes.Sum(p => (long)p.TotalSha256);
+
+    /// <summary>Hashes vindos de listas .txt carregadas em memória.</summary>
+    public int TotalEmTexto => _md5.Count + _sha1.Count + _sha256.Count;
+
+    /// <summary>Hashes vindos de pacotes .gbase (ficam em disco).</summary>
+    public long TotalEmPacotes => _pacotes.Sum(p => p.Total);
+
+    public long Total => TotalEmTexto + TotalEmPacotes;
+
+    public IReadOnlyList<BaseBinaria> Pacotes => _pacotes;
+
+    /// <summary>Abre um pacote .gbase para consulta.</summary>
+    public void CarregarPacote(string caminho) => _pacotes.Add(new BaseBinaria(caminho));
+
+    /// <summary>
+    /// Carrega tudo o que houver na pasta: pacotes .gbase e listas .txt.
+    /// Retorna quantos hashes passaram a ser conhecidos.
+    /// </summary>
+    public long CarregarPasta(string pasta)
+    {
+        if (!Directory.Exists(pasta)) return 0;
+        long antes = Total;
+        foreach (var pacote in Directory.EnumerateFiles(pasta, "*" + FormatoBase.Extensao))
+            CarregarPacote(pacote);
+        foreach (var lista in Directory.EnumerateFiles(pasta, "*.txt"))
+            CarregarArquivo(lista);
+        return Total - antes;
+    }
 
     /// <summary>Carrega um arquivo de hashes. Retorna quantas assinaturas válidas foram adicionadas.</summary>
     public int CarregarArquivo(string caminho)
@@ -64,13 +97,24 @@ public sealed class BaseDeAssinaturas
     /// <summary>Consulta os três hashes de um arquivo contra a base. Null = arquivo limpo.</summary>
     public Assinatura? Consultar(ResultadoHash hashes)
     {
+        // Listas em texto primeiro: são as menores e trazem o nome exato da ameaça.
         if (_sha256.TryGetValue(hashes.Sha256, out var nome))
             return new Assinatura("SHA-256", hashes.Sha256, nome);
         if (_sha1.TryGetValue(hashes.Sha1, out nome))
             return new Assinatura("SHA-1", hashes.Sha1, nome);
         if (_md5.TryGetValue(hashes.Md5, out nome))
             return new Assinatura("MD5", hashes.Md5, nome);
+
+        foreach (var pacote in _pacotes)
+            if (pacote.Consultar(hashes) is { } achado) return achado;
+
         return null;
+    }
+
+    public void Dispose()
+    {
+        foreach (var pacote in _pacotes) pacote.Dispose();
+        _pacotes.Clear();
     }
 
     private static bool EhHexadecimal(string s)

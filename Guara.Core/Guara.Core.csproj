@@ -4,6 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Só a BaseBinaria usa ponteiro, para ler o arquivo mapeado em memória
+         sem copiar nada: é o que permite base de milhões de hashes sem RAM. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
 </Project>

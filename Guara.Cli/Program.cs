@@ -1,15 +1,24 @@
-﻿using Guara.Core;
+﻿using System.Text.Json;
+using Guara.Core;
 
-var pastaBase = Path.Combine(
-    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-    "Guará", "Base");
+var pastaDados = Path.Combine(
+    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Guará");
+var pastaBase = Path.Combine(pastaDados, "Base");
 Directory.CreateDirectory(pastaBase);
+
+// Endereço do servidor da base: o mesmo que a interface gráfica usa.
+var enderecoServidor = LerEnderecoDoServidor();
 
 return args switch
 {
     ["scan", var caminho, .. var resto] => ComandoScan(caminho, resto),
     ["db", "add", var arquivo] => ComandoDbAdd(arquivo),
     ["db", "info"] => ComandoDbInfo(),
+    ["db", "compilar", var saida, var rotulo, .. var listas] when listas.Length > 0
+        => ComandoDbCompilar(saida, rotulo, listas),
+    ["db", "instalar", var pacote] => ComandoDbInstalar(pacote),
+    ["db", "indexar", var pastaAmostras, var saidaIdx, var rotuloIdx, .. var opcoesIdx]
+        => ComandoDbIndexar(pastaAmostras, saidaIdx, rotuloIdx, opcoesIdx),
     ["quarentena", "listar"] => ComandoQuarentenaListar(),
     ["quarentena", "restaurar", var id] => ComandoQuarentenaRestaurar(id, null),
     ["quarentena", "restaurar", var id, var destino] => ComandoQuarentenaRestaurar(id, destino),
@@ -19,11 +28,14 @@ return args switch
 
 int ComandoScan(string caminho, string[] opcoesExtras)
 {
-    var baseAssinaturas = CarregarBase();
-    if (baseAssinaturas.Total == 0)
+    using var baseAssinaturas = CarregarBase();
+    using var online = AbrirConsultaOnline();
+
+    if (baseAssinaturas.Total == 0 && online is null)
     {
-        Aviso("A base de assinaturas está vazia. Importe uma lista de hashes antes:");
-        Console.WriteLine("  guara db add <arquivo-de-hashes.txt>");
+        Aviso("Não tenho base para comparar.");
+        Console.WriteLine($"  Servidor configurado: {enderecoServidor}");
+        Console.WriteLine("  Confira sua internet, ou instale um pacote com 'guara db instalar <pacote.gbase>'.");
         return 2;
     }
 
@@ -33,15 +45,25 @@ int ComandoScan(string caminho, string[] opcoesExtras)
     if (idxLimite >= 0 && idxLimite + 1 < opcoesExtras.Length && long.TryParse(opcoesExtras[idxLimite + 1], out var mb))
         limiteBytes = mb <= 0 ? 0 : mb * 1024 * 1024;
 
-    Console.WriteLine($"Base carregada: {baseAssinaturas.Total:N0} assinaturas " +
-        $"({baseAssinaturas.TotalSha256:N0} SHA-256, {baseAssinaturas.TotalSha1:N0} SHA-1, {baseAssinaturas.TotalMd5:N0} MD5)");
+    if (online is not null) Console.WriteLine($"Base online: {enderecoServidor}");
+    if (baseAssinaturas.Total > 0)
+        Console.WriteLine($"Base instalada: {baseAssinaturas.Total:N0} assinaturas");
     Console.WriteLine($"Escaneando: {caminho}");
     Console.WriteLine();
 
-    var scanner = new Scanner(baseAssinaturas);
+    var scanner = new Scanner(baseAssinaturas.Total > 0 ? baseAssinaturas : null);
     var relatorio = scanner.Escanear(caminho, new OpcoesScan
     {
         LimiteBytes = limiteBytes,
+        ConsultaAdicional = online is null ? null : hashes =>
+        {
+            try
+            {
+                var achado = online.ConsultarAsync(hashes).GetAwaiter().GetResult();
+                return achado is null ? RespostaConsulta.Limpo : RespostaConsulta.Ameaca(achado);
+            }
+            catch { return RespostaConsulta.NaoVerificado; }
+        },
         AoEscanear = (arquivo, total) =>
         {
             // Console.WindowWidth estoura quando a saída é redirecionada (pipe/arquivo);
@@ -64,6 +86,10 @@ int ComandoScan(string caminho, string[] opcoesExtras)
     if (relatorio.ArquivosIgnorados > 0) Console.WriteLine($"Ignorados (acima do limite): {relatorio.ArquivosIgnorados:N0}");
     if (relatorio.Erros > 0) Console.WriteLine($"Inacessíveis: {relatorio.Erros:N0}");
     Console.WriteLine($"Tempo: {relatorio.Duracao.TotalSeconds:N1}s");
+
+    if (relatorio.NaoVerificados > 0)
+        Aviso($"ATENÇÃO: {relatorio.NaoVerificados:N0} arquivo(s) não puderam ser consultados na base. " +
+              "Sobre esses eu não sei dizer nada — o resultado abaixo está incompleto.");
 
     if (relatorio.Deteccoes.Count == 0)
     {
@@ -117,14 +143,149 @@ int ComandoDbAdd(string arquivo)
 
 int ComandoDbInfo()
 {
-    var baseAssinaturas = CarregarBase();
+    using var baseAssinaturas = CarregarBase();
     Console.WriteLine($"Pasta da base: {pastaBase}");
-    var arquivos = Directory.GetFiles(pastaBase, "*.txt");
-    if (arquivos.Length == 0) { Console.WriteLine("(vazia — use 'guara db add <arquivo>')"); return 0; }
-    foreach (var f in arquivos)
+
+    var pacotes = Directory.GetFiles(pastaBase, "*" + FormatoBase.Extensao);
+    var listas = Directory.GetFiles(pastaBase, "*.txt");
+    if (pacotes.Length == 0 && listas.Length == 0)
+    {
+        Console.WriteLine("(vazia — use 'guara db add <arquivo>' ou 'guara db instalar <pacote.gbase>')");
+        return 0;
+    }
+
+    foreach (var pacote in baseAssinaturas.Pacotes)
+        Console.WriteLine($"  - {Path.GetFileName(pacote.Caminho)} · {pacote.Total:N0} hashes · " +
+            $"{new FileInfo(pacote.Caminho).Length / 1024.0 / 1024:N0} MB · rótulo \"{pacote.Rotulo}\"");
+    foreach (var f in listas)
         Console.WriteLine($"  - {Path.GetFileName(f)} ({new FileInfo(f).Length / 1024.0:N0} KB)");
-    Console.WriteLine($"Total em memória: {baseAssinaturas.Total:N0} assinaturas " +
-        $"({baseAssinaturas.TotalSha256:N0} SHA-256, {baseAssinaturas.TotalSha1:N0} SHA-1, {baseAssinaturas.TotalMd5:N0} MD5)");
+
+    Console.WriteLine($"Total: {baseAssinaturas.Total:N0} assinaturas " +
+        $"({baseAssinaturas.TotalEmPacotes:N0} em pacotes no disco, {baseAssinaturas.TotalEmTexto:N0} em listas na memória)");
+    return 0;
+}
+
+int ComandoDbCompilar(string saida, string rotulo, string[] listas)
+{
+    var arquivos = new List<string>();
+    foreach (var item in listas)
+    {
+        if (Directory.Exists(item))
+            arquivos.AddRange(Directory.EnumerateFiles(item, "*", SearchOption.AllDirectories)
+                .Where(f => f.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)
+                         || f.EndsWith(".csv", StringComparison.OrdinalIgnoreCase)
+                         || f.EndsWith(".md5", StringComparison.OrdinalIgnoreCase)
+                         || f.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)));
+        else if (File.Exists(item)) arquivos.Add(item);
+        else { Aviso($"Não encontrei: {item}"); return 2; }
+    }
+
+    if (arquivos.Count == 0) { Aviso("Nenhuma lista de hashes para compilar."); return 2; }
+
+    if (!saida.EndsWith(FormatoBase.Extensao, StringComparison.OrdinalIgnoreCase))
+        saida += FormatoBase.Extensao;
+
+    Console.WriteLine($"Compilando {arquivos.Count} arquivo(s) em {saida}");
+    Console.WriteLine($"Rótulo das detecções: \"{rotulo}\"");
+    Console.WriteLine();
+
+    RelatorioCompilacao relatorio;
+    try
+    {
+        relatorio = CompiladorDeBase.Compilar(arquivos, saida, rotulo, progresso: mensagem =>
+        {
+            if (Console.IsOutputRedirected) { Console.WriteLine(mensagem); return; }
+            Console.Write("\r" + mensagem.PadRight(Math.Max(Console.WindowWidth - 1, 1)));
+        });
+    }
+    catch (Exception e) { Console.WriteLine(); Aviso(e.Message); return 2; }
+
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine($"Linhas lidas:     {relatorio.LinhasLidas:N0}");
+    Console.WriteLine($"Hashes válidos:   {relatorio.HashesValidos:N0}");
+    if (relatorio.LinhasIgnoradas > 0)
+        Console.WriteLine($"Linhas ignoradas: {relatorio.LinhasIgnoradas:N0} (comentário, cabeçalho ou formato desconhecido)");
+    Console.WriteLine($"Repetidos:        {relatorio.Duplicados:N0} (descartados)");
+    Console.WriteLine($"Únicos no pacote: {relatorio.TotalUnicos:N0} " +
+        $"({relatorio.Sha256:N0} SHA-256, {relatorio.Sha1:N0} SHA-1, {relatorio.Md5:N0} MD5)");
+    Console.WriteLine($"Tamanho:          {relatorio.BytesSaida / 1024.0 / 1024:N1} MB");
+    Console.WriteLine($"Tempo:            {relatorio.Duracao.TotalSeconds:N1}s");
+    Ok($"Pacote pronto: {saida}");
+    return 0;
+}
+
+int ComandoDbIndexar(string pastaAmostras, string saida, string rotulo, string[] opcoesExtras)
+{
+    if (!Directory.Exists(pastaAmostras)) { Aviso($"Pasta não encontrada: {pastaAmostras}"); return 2; }
+
+    int paralelismo = Math.Min(Environment.ProcessorCount, 8);
+    int idx = Array.IndexOf(opcoesExtras, "--paralelo");
+    if (idx >= 0 && idx + 1 < opcoesExtras.Length && int.TryParse(opcoesExtras[idx + 1], out var p) && p > 0)
+        paralelismo = p;
+
+    Console.WriteLine($"Indexando amostras de: {pastaAmostras}");
+    Console.WriteLine($"Rótulo das detecções:  \"{rotulo}\"");
+    Console.WriteLine($"Arquivos em paralelo:  {paralelismo}");
+    Console.WriteLine();
+    Aviso("ATENÇÃO: essa pasta contém malware de verdade.");
+    Console.WriteLine("  - Não execute nada aí dentro.");
+    Console.WriteLine("  - Se o antivírus do sistema estiver ativo, ele vai apagar as amostras");
+    Console.WriteLine("    enquanto o Guará lê. Use uma máquina isolada ou exclua a pasta da");
+    Console.WriteLine("    verificação em tempo real antes de indexar.");
+    Console.WriteLine("  - Não deixe arquivo legítimo nessa pasta: o hash dele entraria na base");
+    Console.WriteLine("    e viraria falso positivo para todo mundo.");
+    Console.WriteLine();
+
+    RelatorioIndexacao relatorio;
+    try
+    {
+        relatorio = IndexadorDeAmostras.Indexar(pastaAmostras, saida, rotulo, new OpcoesIndexacao
+        {
+            Paralelismo = paralelismo,
+            Progresso = mensagem =>
+            {
+                if (Console.IsOutputRedirected) { Console.WriteLine(mensagem); return; }
+                Console.Write("\r" + mensagem.PadRight(Math.Max(Console.WindowWidth - 1, 1)));
+            },
+        });
+    }
+    catch (Exception e) { Console.WriteLine(); Aviso(e.Message); return 2; }
+
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine($"Amostras lidas:   {relatorio.ArquivosLidos:N0} ({relatorio.BytesLidos / 1024.0 / 1024 / 1024:N1} GB)");
+    if (relatorio.ArquivosVazios > 0)
+        Console.WriteLine($"Vazios pulados:   {relatorio.ArquivosVazios:N0} (indexar arquivo de 0 byte criaria falso positivo)");
+    if (relatorio.ArquivosComErro > 0)
+    {
+        Aviso($"Com erro:         {relatorio.ArquivosComErro:N0} (provavelmente apagados pelo antivírus do sistema)");
+        foreach (var erro in relatorio.Erros) Console.WriteLine($"    {erro}");
+    }
+    Console.WriteLine($"Hashes gerados:   {relatorio.Pacote.HashesValidos:N0} (3 por amostra)");
+    Console.WriteLine($"Repetidos:        {relatorio.Pacote.Duplicados:N0} (descartados)");
+    Console.WriteLine($"Únicos no pacote: {relatorio.Pacote.TotalUnicos:N0} " +
+        $"({relatorio.Pacote.Sha256:N0} SHA-256, {relatorio.Pacote.Sha1:N0} SHA-1, {relatorio.Pacote.Md5:N0} MD5)");
+    Console.WriteLine($"Tamanho:          {relatorio.Pacote.BytesSaida / 1024.0 / 1024:N1} MB");
+    Console.WriteLine($"Tempo:            {relatorio.Duracao.TotalMinutes:N1} min");
+    Ok($"Pacote pronto: {saida}");
+    return 0;
+}
+
+int ComandoDbInstalar(string pacote)
+{
+    if (!File.Exists(pacote)) { Aviso($"Arquivo não encontrado: {pacote}"); return 2; }
+
+    try
+    {
+        using var teste = new BaseBinaria(pacote);
+        Console.WriteLine($"Pacote válido: {teste.Total:N0} hashes · rótulo \"{teste.Rotulo}\"");
+    }
+    catch (Exception e) { Aviso(e.Message); return 2; }
+
+    var destino = Path.Combine(pastaBase, Path.GetFileName(pacote));
+    File.Copy(pacote, destino, overwrite: true);
+    Ok($"Instalado em {destino}");
     return 0;
 }
 
@@ -168,9 +329,41 @@ int ComandoQuarentenaExcluir(string id)
 BaseDeAssinaturas CarregarBase()
 {
     var baseAssinaturas = new BaseDeAssinaturas();
-    foreach (var arquivo in Directory.EnumerateFiles(pastaBase, "*.txt"))
-        baseAssinaturas.CarregarArquivo(arquivo);
+    baseAssinaturas.CarregarPasta(pastaBase);
     return baseAssinaturas;
+}
+
+/// <summary>Abre a consulta à base do servidor, ou null se ele não responder.</summary>
+ConsultaOnline? AbrirConsultaOnline()
+{
+    try
+    {
+        var consulta = new ConsultaOnline(enderecoServidor);
+        return consulta.EstaNoArAsync().GetAwaiter().GetResult() ? consulta : null;
+    }
+    catch { return null; }
+}
+
+/// <summary>Lê o endereço do servidor do mesmo config.json da interface gráfica.</summary>
+string LerEnderecoDoServidor()
+{
+    var doAmbiente = Environment.GetEnvironmentVariable("GUARA_SERVIDOR");
+    if (!string.IsNullOrWhiteSpace(doAmbiente)) return doAmbiente;
+
+    try
+    {
+        var arquivo = Path.Combine(pastaDados, "config.json");
+        if (File.Exists(arquivo))
+        {
+            using var json = JsonDocument.Parse(File.ReadAllText(arquivo));
+            if (json.RootElement.TryGetProperty("EnderecoServidor", out var valor)
+                && valor.GetString() is { Length: > 0 } endereco)
+                return endereco;
+        }
+    }
+    catch { /* configuração ilegível: cai no padrão */ }
+
+    return "http://localhost:5080";
 }
 
 int Ajuda()
@@ -184,8 +377,23 @@ int Ajuda()
               --quarentena   neutraliza automaticamente o que for detectado
               --limite-mb N  pula arquivos maiores que N MB (padrão 512; 0 = sem limite)
 
-          guara db add <arquivo>    importa uma lista de hashes de malware
+          guara db add <arquivo>    importa uma lista de hashes (.txt) para a base local
           guara db info             mostra o estado da base de assinaturas
+
+          guara db compilar <saida.gbase> <rótulo> <listas...>
+              Transforma listas gigantes de hashes num pacote compacto.
+              Aceita arquivos .txt/.csv/.md5/.zip ou pastas inteiras.
+              Ordena, remove repetidos e grava 16 bytes por MD5 (em vez de 33).
+              Ex.: guara db compilar virusshare.gbase VirusShare D:\listas
+
+          guara db indexar <pasta-de-amostras> <saida.gbase> <rótulo> [--paralelo N]
+              Varre uma pasta de amostras de malware e gera o pacote com os
+              hashes delas. É o caminho para os torrents do VirusShare: em vez
+              de guardar 50 GB de amostras, fica um pacote de algumas centenas
+              de MB. Desligue o antivírus do sistema para essa pasta antes.
+
+          guara db instalar <pacote.gbase>
+              Confere e instala um pacote compilado na base local.
 
           guara quarentena listar
           guara quarentena restaurar <id> [novo-destino]

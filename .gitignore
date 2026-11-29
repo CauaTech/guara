@@ -2,3 +2,12 @@ bin/
 obj/
 *.user
 .vs/
+
+# A parte de servidor fica fora deste repositório, que é público: ela guarda
+# a configuração da infraestrutura e o painel de moderação da base.
+# O programa é auditável por inteiro — é ele que roda no computador das
+# pessoas, e é aqui que dá para conferir o que ele envia (só um pedaço do
+# hash) e o que ele faz com os arquivos.
+Guara.Servidor/
+Deploy/
+Guara.Completo.slnx

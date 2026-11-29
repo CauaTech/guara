@@ -5,6 +5,25 @@ namespace Guara.Core;
 /// <summary>Um arquivo detectado como ameaça durante o scan.</summary>
 public sealed record Deteccao(string Caminho, ResultadoHash Hashes, Assinatura Assinatura);
 
+/// <summary>
+/// Resposta de uma consulta à base.
+///
+/// O tipo existe para separar "não está na base" de "não consegui perguntar".
+/// Um simples null confundia os dois, e o scan acabava anunciando que o
+/// arquivo estava limpo quando, na verdade, nem chegou a ser consultado.
+/// </summary>
+public readonly record struct RespostaConsulta(Assinatura? Assinatura, bool Verificado)
+{
+    /// <summary>Consultei e não está na base.</summary>
+    public static RespostaConsulta Limpo { get; } = new(null, true);
+
+    /// <summary>Não consegui consultar (rede fora, servidor recusando).</summary>
+    public static RespostaConsulta NaoVerificado { get; } = new(null, false);
+
+    /// <summary>Consultei e está na base.</summary>
+    public static RespostaConsulta Ameaca(Assinatura assinatura) => new(assinatura, true);
+}
+
 /// <summary>Resultado completo de uma varredura.</summary>
 public sealed class RelatorioScan
 {
@@ -12,6 +31,13 @@ public sealed class RelatorioScan
     public long BytesEscaneados { get; internal set; }
     public int ArquivosIgnorados { get; internal set; }
     public int Erros { get; internal set; }
+
+    /// <summary>
+    /// Arquivos lidos mas que não puderam ser consultados na base. Enquanto
+    /// isso for maior que zero, o resultado "nada encontrado" é incompleto e
+    /// precisa ser apresentado como tal.
+    /// </summary>
+    public int NaoVerificados { get; internal set; }
     public bool Cancelado { get; internal set; }
     public TimeSpan Duracao { get; internal set; }
     public List<Deteccao> Deteccoes { get; } = [];
@@ -30,18 +56,59 @@ public sealed class OpcoesScan
 
     /// <summary>Permite cancelar a varredura no meio (usado pela interface gráfica).</summary>
     public CancellationToken Cancelamento { get; init; }
+
+    /// <summary>
+    /// Consulta usada quando a base instalada não reconhece o arquivo — é por
+    /// aqui que entra a base online. Deve ser síncrona: o scan já roda fora da
+    /// thread de interface. Use <see cref="RespostaConsulta.NaoVerificado"/>
+    /// quando não der para perguntar, para o relatório não dar o arquivo como
+    /// limpo sem ter conferido.
+    /// </summary>
+    public Func<ResultadoHash, RespostaConsulta>? ConsultaAdicional { get; init; }
 }
 
 /// <summary>
 /// Varre arquivos e pastas comparando hashes contra a base de assinaturas.
 /// Pastas inacessíveis são contadas como erro e puladas — o scan nunca para no meio.
 /// </summary>
-public sealed class Scanner(BaseDeAssinaturas baseDeAssinaturas)
+/// <param name="baseDeAssinaturas">
+/// Base instalada, quando houver. Pode ser nula: nesse caso só vale a
+/// <see cref="OpcoesScan.ConsultaAdicional"/> (a consulta à base online).
+/// </param>
+public sealed class Scanner(BaseDeAssinaturas? baseDeAssinaturas = null)
 {
-    public RelatorioScan Escanear(string caminho, OpcoesScan? opcoes = null)
+    /// <summary>
+    /// Varre vários lugares de uma vez, somando tudo num relatório só.
+    /// Um caminho que não existe mais é pulado — numa verificação do
+    /// computador inteiro, não dá para parar tudo porque um pendrive saiu.
+    /// </summary>
+    public RelatorioScan EscanearVarios(IEnumerable<string> caminhos, OpcoesScan? opcoes = null)
     {
         opcoes ??= new OpcoesScan();
-        var relatorio = new RelatorioScan();
+        var total = new RelatorioScan();
+        var cronometro = Stopwatch.StartNew();
+
+        foreach (var caminho in caminhos)
+        {
+            if (opcoes.Cancelamento.IsCancellationRequested) { total.Cancelado = true; break; }
+            if (!File.Exists(caminho) && !Directory.Exists(caminho)) continue;
+
+            var parcial = Escanear(caminho, opcoes, total);
+            if (parcial.Cancelado) { total.Cancelado = true; break; }
+        }
+
+        cronometro.Stop();
+        total.Duracao = cronometro.Elapsed;
+        return total;
+    }
+
+    public RelatorioScan Escanear(string caminho, OpcoesScan? opcoes = null)
+        => Escanear(caminho, opcoes, null);
+
+    private RelatorioScan Escanear(string caminho, OpcoesScan? opcoes, RelatorioScan? acumulado)
+    {
+        opcoes ??= new OpcoesScan();
+        var relatorio = acumulado ?? new RelatorioScan();
         var cronometro = Stopwatch.StartNew();
 
         if (File.Exists(caminho))
@@ -84,7 +151,9 @@ public sealed class Scanner(BaseDeAssinaturas baseDeAssinaturas)
         }
 
         cronometro.Stop();
-        relatorio.Duracao = cronometro.Elapsed;
+        // Quando faz parte de uma varredura maior, quem soma o tempo é o
+        // EscanearVarios — aqui só o caso de um caminho só.
+        if (acumulado is null) relatorio.Duracao = cronometro.Elapsed;
         return relatorio;
     }
 
@@ -104,7 +173,14 @@ public sealed class Scanner(BaseDeAssinaturas baseDeAssinaturas)
             relatorio.ArquivosEscaneados++;
             relatorio.BytesEscaneados += arquivo.Length;
 
-            var assinatura = baseDeAssinaturas.Consultar(hashes);
+            var assinatura = baseDeAssinaturas?.Consultar(hashes);
+            if (assinatura is null && opcoes.ConsultaAdicional is { } consultar)
+            {
+                var resposta = consultar(hashes);
+                if (!resposta.Verificado) relatorio.NaoVerificados++;
+                assinatura = resposta.Assinatura;
+            }
+
             if (assinatura is not null)
             {
                 var deteccao = new Deteccao(arquivo.FullName, hashes, assinatura);

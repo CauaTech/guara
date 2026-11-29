@@ -39,6 +39,9 @@ public partial class TelaQuarentena : UserControl, IAtualizavel
 
         try
         {
+            // Senão a vigilância de Downloads veria o arquivo "chegar" e o
+            // mandaria de volta para a toca na hora.
+            ProtecaoDownloads.IgnorarUmaVez(item.CaminhoOriginal);
             var destino = Servico.Quarentena.Restaurar(item.Id);
             MessageBox.Show($"Pronto, restaurei o arquivo para:\n{destino}", "Guará",
                 MessageBoxButton.OK, MessageBoxImage.Information);

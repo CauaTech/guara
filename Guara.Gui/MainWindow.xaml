@@ -51,8 +51,16 @@
 
                 <!-- Rodapé -->
                 <StackPanel DockPanel.Dock="Bottom" Margin="22,0,22,18">
-                    <TextBlock Text="v0.1 — open source" Style="{StaticResource TextoFraco}"/>
-                    <TextBlock Text="Licença MIT" Style="{StaticResource TextoFraco}"/>
+                    <!-- Estado da conexão com a base: o programa depende dela
+                         para funcionar, então fica à vista o tempo todo. -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Border x:Name="pontoConexao" Width="7" Height="7" CornerRadius="999"
+                                VerticalAlignment="Center" Background="{StaticResource CorTextoFraco}"/>
+                        <TextBlock x:Name="txtConexao" Text="conferindo a base…" Margin="8,0,0,0"
+                                   Style="{StaticResource TextoFraco}" FontSize="11.5"/>
+                    </StackPanel>
+                    <TextBlock x:Name="txtVersao" Text="v0.1" Style="{StaticResource TextoFraco}"/>
+                    <TextBlock Text="código aberto · licença MIT" Style="{StaticResource TextoFraco}"/>
                 </StackPanel>
 
                 <!-- Menu -->
@@ -84,13 +92,13 @@
                             <TextBlock Text="Toca" Margin="12,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton x:Name="menuBase" Style="{StaticResource ItemMenu}"
+                    <RadioButton x:Name="menuApoiar" Style="{StaticResource ItemMenu}"
                                  GroupName="menu" Checked="Menu_Checked">
                         <StackPanel Orientation="Horizontal">
-                            <Path Data="{StaticResource IconeBase}" Width="19" Height="19" Stretch="Uniform"
+                            <Path Data="{StaticResource IconeCoracao}" Width="19" Height="19" Stretch="Uniform"
                                   StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
-                            <TextBlock Text="Base de ameaças" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Apoiar" Margin="12,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </RadioButton>
                 </StackPanel>
