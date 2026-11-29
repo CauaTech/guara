@@ -67,11 +67,13 @@ Três formas de verificar, na tela inicial:
 
 | | Onde olha | Quanto leva |
 |---|---|---|
-| **Verificação rápida** (ou clique no anel) | Downloads, Área de Trabalho, Documentos, Temp e Inicializar | ~30 s para 9 mil arquivos |
-| **Verificar o computador** | todos os discos fixos | horas, dá para cancelar |
+| **Verificação rápida** (ou clique no anel) | Downloads, Área de Trabalho, Documentos, Temp e Inicializar | ~2 min para 12 mil arquivos |
+| **Verificar o computador** | todos os discos fixos | bem mais, dá para cancelar |
 | **Escolher pasta…** | o que você apontar | depende |
 
 A rápida cobre os lugares onde arquivo baixado e anexo de e-mail realmente param, que é onde está a maior parte do risco.
+
+A varredura roda em paralelo, com um arquivo por núcleo. Faz muita diferença: o tempo é dominado pela ida e volta até a base, e esperar uma resposta de cada vez deixava a mesma verificação **11 vezes mais lenta** (medido: 3 mil arquivos em 435 s sequenciais contra 38 s em paralelo).
 
 Se a base ficar fora do ar no meio de uma verificação, o relatório **separa** quantos arquivos ficaram sem consulta e diz que o resultado está incompleto, em vez de anunciar "tudo limpo".
 

@@ -24,23 +24,56 @@ public readonly record struct RespostaConsulta(Assinatura? Assinatura, bool Veri
     public static RespostaConsulta Ameaca(Assinatura assinatura) => new(assinatura, true);
 }
 
-/// <summary>Resultado completo de uma varredura.</summary>
+/// <summary>
+/// Resultado completo de uma varredura.
+///
+/// Os contadores são atualizados de várias threads ao mesmo tempo (a varredura
+/// é paralela), por isso usam Interlocked em vez de incremento comum — sem
+/// isso o total sai menor que o real, sem erro nenhum aparecer.
+/// </summary>
 public sealed class RelatorioScan
 {
-    public int ArquivosEscaneados { get; internal set; }
-    public long BytesEscaneados { get; internal set; }
-    public int ArquivosIgnorados { get; internal set; }
-    public int Erros { get; internal set; }
+    private int _escaneados, _ignorados, _erros, _naoVerificados;
+    private long _bytes;
+
+    public int ArquivosEscaneados => _escaneados;
+    public long BytesEscaneados => _bytes;
+    public int ArquivosIgnorados => _ignorados;
+    public int Erros => _erros;
 
     /// <summary>
     /// Arquivos lidos mas que não puderam ser consultados na base. Enquanto
     /// isso for maior que zero, o resultado "nada encontrado" é incompleto e
     /// precisa ser apresentado como tal.
     /// </summary>
-    public int NaoVerificados { get; internal set; }
+    public int NaoVerificados => _naoVerificados;
+
     public bool Cancelado { get; internal set; }
     public TimeSpan Duracao { get; internal set; }
-    public List<Deteccao> Deteccoes { get; } = [];
+
+    private readonly List<Deteccao> _deteccoes = [];
+    private readonly Lock _trava = new();
+
+    /// <summary>Cópia das detecções, segura de percorrer enquanto o scan roda.</summary>
+    public IReadOnlyList<Deteccao> Deteccoes
+    {
+        get { lock (_trava) return _deteccoes.ToArray(); }
+    }
+
+    internal int ContarEscaneado(long bytes)
+    {
+        Interlocked.Add(ref _bytes, bytes);
+        return Interlocked.Increment(ref _escaneados);
+    }
+
+    internal void ContarIgnorado() => Interlocked.Increment(ref _ignorados);
+    internal void ContarErro() => Interlocked.Increment(ref _erros);
+    internal void ContarNaoVerificado() => Interlocked.Increment(ref _naoVerificados);
+
+    internal void Adicionar(Deteccao deteccao)
+    {
+        lock (_trava) _deteccoes.Add(deteccao);
+    }
 }
 
 public sealed class OpcoesScan
@@ -65,6 +98,16 @@ public sealed class OpcoesScan
     /// limpo sem ter conferido.
     /// </summary>
     public Func<ResultadoHash, RespostaConsulta>? ConsultaAdicional { get; init; }
+
+    /// <summary>
+    /// Quantos arquivos processar ao mesmo tempo.
+    ///
+    /// Vale bem mais do que parece: cada arquivo é uma leitura de disco, um
+    /// cálculo de hash e — quando a base é online — uma ida e volta de rede de
+    /// uns 10 ms. Sequencialmente a máquina passa a maior parte do tempo
+    /// esperando, sem fazer nada.
+    /// </summary>
+    public int Paralelismo { get; init; } = Math.Clamp(Environment.ProcessorCount, 2, 16);
 }
 
 /// <summary>
@@ -117,32 +160,23 @@ public sealed class Scanner(BaseDeAssinaturas? baseDeAssinaturas = null)
         }
         else if (Directory.Exists(caminho))
         {
-            // Pilha manual em vez de recursão: sobrevive a "acesso negado"
-            // em subpastas sem derrubar a enumeração inteira.
-            var pilha = new Stack<DirectoryInfo>();
-            pilha.Push(new DirectoryInfo(caminho));
-
-            while (pilha.Count > 0)
+            // A enumeração fica numa thread só (percorrer pasta é barato e
+            // sequencial por natureza); o caro — ler, hashear e consultar —
+            // roda em paralelo.
+            try
             {
-                if (opcoes.Cancelamento.IsCancellationRequested) { relatorio.Cancelado = true; break; }
-                var pasta = pilha.Pop();
-                try
-                {
-                    foreach (var sub in pasta.EnumerateDirectories())
+                Parallel.ForEach(
+                    EnumerarArquivos(caminho, relatorio, opcoes),
+                    new ParallelOptions
                     {
-                        // não escaneia a própria quarentena nem links simbólicos (evita loops)
-                        if ((sub.Attributes & FileAttributes.ReparsePoint) != 0) continue;
-                        if (string.Equals(sub.FullName, Quarentena.PastaPadrao, StringComparison.OrdinalIgnoreCase)) continue;
-                        pilha.Push(sub);
-                    }
-                    foreach (var arquivo in pasta.EnumerateFiles())
-                    {
-                        if (opcoes.Cancelamento.IsCancellationRequested) { relatorio.Cancelado = true; break; }
-                        EscanearArquivo(arquivo, relatorio, opcoes);
-                    }
-                }
-                catch (UnauthorizedAccessException) { relatorio.Erros++; }
-                catch (IOException) { relatorio.Erros++; }
+                        MaxDegreeOfParallelism = Math.Max(opcoes.Paralelismo, 1),
+                        CancellationToken = opcoes.Cancelamento,
+                    },
+                    arquivo => EscanearArquivo(arquivo, relatorio, opcoes));
+            }
+            catch (OperationCanceledException)
+            {
+                relatorio.Cancelado = true;
             }
         }
         else
@@ -157,38 +191,87 @@ public sealed class Scanner(BaseDeAssinaturas? baseDeAssinaturas = null)
         return relatorio;
     }
 
+    /// <summary>
+    /// Percorre a árvore de pastas sem recursão, para sobreviver a "acesso
+    /// negado" numa subpasta sem derrubar a varredura inteira. Devolve os
+    /// arquivos aos poucos, conforme encontra.
+    /// </summary>
+    private static IEnumerable<FileInfo> EnumerarArquivos(
+        string raiz, RelatorioScan relatorio, OpcoesScan opcoes)
+    {
+        var pilha = new Stack<DirectoryInfo>();
+        pilha.Push(new DirectoryInfo(raiz));
+
+        while (pilha.Count > 0)
+        {
+            if (opcoes.Cancelamento.IsCancellationRequested) yield break;
+            var pasta = pilha.Pop();
+
+            FileInfo[] arquivos;
+            try
+            {
+                foreach (var sub in pasta.EnumerateDirectories())
+                {
+                    // Não entra na própria quarentena nem segue link simbólico
+                    // (evita andar em círculo).
+                    if ((sub.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    if (string.Equals(sub.FullName, Quarentena.PastaPadrao, StringComparison.OrdinalIgnoreCase)) continue;
+                    pilha.Push(sub);
+                }
+                arquivos = pasta.GetFiles();
+            }
+            catch (UnauthorizedAccessException) { relatorio.ContarErro(); continue; }
+            catch (IOException) { relatorio.ContarErro(); continue; }
+
+            foreach (var arquivo in arquivos)
+            {
+                if (opcoes.Cancelamento.IsCancellationRequested) yield break;
+                yield return arquivo;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Processa um arquivo. Roda em várias threads ao mesmo tempo, então tudo
+    /// aqui passa pelos contadores atômicos do relatório.
+    /// </summary>
     private void EscanearArquivo(FileInfo arquivo, RelatorioScan relatorio, OpcoesScan opcoes)
     {
-        if (opcoes.LimiteBytes > 0 && arquivo.Length > opcoes.LimiteBytes)
+        long tamanho;
+        try
         {
-            relatorio.ArquivosIgnorados++;
+            tamanho = arquivo.Length;
+        }
+        catch (IOException) { relatorio.ContarErro(); return; }
+
+        if (opcoes.LimiteBytes > 0 && tamanho > opcoes.LimiteBytes)
+        {
+            relatorio.ContarIgnorado();
             return;
         }
-
-        opcoes.AoEscanear?.Invoke(arquivo.FullName, relatorio.ArquivosEscaneados);
 
         try
         {
             var hashes = CalculadoraDeHash.Calcular(arquivo.FullName);
-            relatorio.ArquivosEscaneados++;
-            relatorio.BytesEscaneados += arquivo.Length;
+            int total = relatorio.ContarEscaneado(tamanho);
+            opcoes.AoEscanear?.Invoke(arquivo.FullName, total);
 
             var assinatura = baseDeAssinaturas?.Consultar(hashes);
             if (assinatura is null && opcoes.ConsultaAdicional is { } consultar)
             {
                 var resposta = consultar(hashes);
-                if (!resposta.Verificado) relatorio.NaoVerificados++;
+                if (!resposta.Verificado) relatorio.ContarNaoVerificado();
                 assinatura = resposta.Assinatura;
             }
 
             if (assinatura is not null)
             {
                 var deteccao = new Deteccao(arquivo.FullName, hashes, assinatura);
-                relatorio.Deteccoes.Add(deteccao);
+                relatorio.Adicionar(deteccao);
                 opcoes.AoDetectar?.Invoke(deteccao);
             }
         }
-        catch (UnauthorizedAccessException) { relatorio.Erros++; }
-        catch (IOException) { relatorio.Erros++; }
+        catch (UnauthorizedAccessException) { relatorio.ContarErro(); }
+        catch (IOException) { relatorio.ContarErro(); }
     }
 }

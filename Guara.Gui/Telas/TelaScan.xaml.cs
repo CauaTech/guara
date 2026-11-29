@@ -2,6 +2,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using Microsoft.Win32;
 using Guara.Core;
 
@@ -96,6 +97,20 @@ public partial class TelaScan : UserControl, IAtualizavel
         btnEscanear.Content = "⏹  Cancelar";
         _cancelamento = new CancellationTokenSource();
 
+        // A varredura roda em várias threads, e todas querem atualizar a tela.
+        // Em vez de cada uma empurrar uma atualização (o que entope a fila da
+        // interface e trava a janela), elas só guardam o estado mais recente
+        // aqui, e um relógio pinta a tela num ritmo que o olho acompanha.
+        string ultimoArquivo = "";
+        int ultimoTotal = 0;
+        var relogio = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
+        relogio.Tick += (_, _) =>
+        {
+            txtContagem.Text = $"{Volatile.Read(ref ultimoTotal):N0} arquivos";
+            txtArquivoAtual.Text = Volatile.Read(ref ultimoArquivo);
+        };
+        relogio.Start();
+
         var scanner = new Scanner();
         var opcoes = new OpcoesScan
         {
@@ -103,12 +118,8 @@ public partial class TelaScan : UserControl, IAtualizavel
             ConsultaAdicional = Servico.ConsultarSincrono,
             AoEscanear = (arquivo, total) =>
             {
-                if (total % 25 != 0) return;
-                Dispatcher.BeginInvoke(() =>
-                {
-                    txtContagem.Text = $"{total:N0} arquivos";
-                    txtArquivoAtual.Text = arquivo;
-                });
+                Volatile.Write(ref ultimoArquivo, arquivo);
+                Volatile.Write(ref ultimoTotal, total);
             },
             AoDetectar = deteccao => Dispatcher.BeginInvoke(() => _deteccoes.Add(deteccao)),
         };
@@ -128,6 +139,7 @@ public partial class TelaScan : UserControl, IAtualizavel
         }
         finally
         {
+            relogio.Stop();
             _cancelamento.Dispose();
             _cancelamento = null;
             btnEscanear.Content = "▶  Verificar";

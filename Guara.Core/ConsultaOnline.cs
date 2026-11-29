@@ -28,6 +28,17 @@ public sealed class ConsultaOnline : IDisposable
     /// <summary>Por quanto tempo um balde já baixado continua valendo.</summary>
     public TimeSpan ValidadeDoCache { get; init; } = TimeSpan.FromMinutes(30);
 
+    /// <summary>
+    /// Teto de baldes guardados em memória.
+    ///
+    /// Numa varredura do disco inteiro o programa acaba pedindo quase todos os
+    /// 65.536 baldes possíveis. Com uma base de milhões de hashes, cada balde
+    /// passa de dezenas de KB — guardar todos consumiria vários GB de RAM num
+    /// antivírus que se vende por ser leve. Ao estourar o teto, os mais antigos
+    /// são descartados.
+    /// </summary>
+    public int MaximoDeBaldes { get; init; } = 4096;
+
     /// <summary>Nome reportado quando a base online reconhece o arquivo.</summary>
     public string Rotulo { get; init; } = "Guara.Online";
 
@@ -120,7 +131,17 @@ public sealed class ConsultaOnline : IDisposable
             conjunto.Add(linha);
 
         _cache[prefixo] = new Balde(conjunto, DateTime.UtcNow);
+        if (_cache.Count > MaximoDeBaldes) PodarCache();
         return conjunto;
+    }
+
+    /// <summary>Descarta os baldes mais antigos até voltar a caber no teto.</summary>
+    private void PodarCache()
+    {
+        // Mantém três quartos do teto, para não podar de novo a cada consulta.
+        int manter = MaximoDeBaldes * 3 / 4;
+        foreach (var velho in _cache.OrderBy(p => p.Value.BaixadoEm).Take(_cache.Count - manter))
+            _cache.TryRemove(velho.Key, out _);
     }
 
     /// <summary>
